@@ -1,0 +1,9 @@
+{
+  "npcs": [
+	{"id": "zhang_guilan", "name": "张桂兰", "role": "夜班护士长", "promotable": true, "affinity": 50, "replaced": false, "alive": true},
+	{"id": "zhou_ming", "name": "周明", "role": "急诊科医生", "promotable": true, "affinity": 50, "replaced": false, "alive": true},
+	{"id": "zheng_kai", "name": "郑凯", "role": "安保巡逻队长", "promotable": true, "affinity": 50, "replaced": false, "alive": true},
+	{"id": "shen_xiaoyu", "name": "沈小宇", "role": "信息科技术员", "promotable": true, "affinity": 50, "replaced": false, "alive": true},
+	{"id": "chen_mo", "name": "陈默", "role": "前任夜班保安（暗线）", "promotable": false, "affinity": 40, "replaced": false, "alive": true}
+  ]
+}

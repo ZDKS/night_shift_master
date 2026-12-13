@@ -1,0 +1,11 @@
+{
+  "clues": [
+	{"id": "A1", "track": "lab", "title": "早期异常转运单", "unlocked": false, "stage": 1},
+	{"id": "A2", "track": "lab", "title": "B2 电力峰值记录", "unlocked": false, "stage": 1},
+	{"id": "A3", "track": "lab", "title": "林致远署名审批单（双重交叉认证）", "unlocked": false, "stage": 2},
+	{"id": "A4", "track": "lab", "title": "院长背景三重比对暗线", "unlocked": false, "stage": 2},
+	{"id": "B1", "track": "mimic", "title": "伪人基础识别特征", "unlocked": false, "stage": 1},
+	{"id": "B2", "track": "mimic", "title": "四大确认源涉险核验记录", "unlocked": false, "stage": 2},
+	{"id": "B3", "track": "mimic", "title": "说服队友的核心铁证", "unlocked": false, "stage": 2}
+  ]
+}

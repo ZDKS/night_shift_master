@@ -1,0 +1,84 @@
+{
+  "nights": [
+	{
+	  "night": 1,
+	  "stage": 1,
+	  "stage_name": "第一阶段：熟悉与基准",
+	  "anomaly_min": 5,
+	  "anomaly_max": 6,
+	  "action_points": 12,
+	  "power_limit": 100,
+	  "focus": "操作与玩法熟悉期，接触 A1/A2 早期实验迹象与 B1 基础伪人特征"
+	},
+	{
+	  "night": 2,
+	  "stage": 1,
+	  "stage_name": "第一阶段：熟悉与基准",
+	  "anomaly_min": 7,
+	  "anomaly_max": 8,
+	  "action_points": 12,
+	  "power_limit": 100,
+	  "focus": "巩固三视角切换与病历/排班核对，建立初步好感度"
+	},
+	{
+	  "night": 3,
+	  "stage": 2,
+	  "stage_name": "第二阶段：晋升与破局",
+	  "anomaly_min": 8,
+	  "anomaly_max": 10,
+	  "action_points": 14,
+	  "power_limit": 95,
+	  "focus": "高潜力 NPC 晋升推进，四大涉险确认源开始卷入危机"
+	},
+	{
+	  "night": 4,
+	  "stage": 2,
+	  "stage_name": "第二阶段：晋升与破局",
+	  "anomaly_min": 10,
+	  "anomaly_max": 12,
+	  "action_points": 14,
+	  "power_limit": 90,
+	  "focus": "集齐 A3 双重交叉认证，同步浮现 A4 暗线与 B2 证据"
+	},
+	{
+	  "night": 5,
+	  "stage": 2,
+	  "stage_name": "第二阶段：晋升与破局",
+	  "anomaly_min": 12,
+	  "anomaly_max": 14,
+	  "action_points": 15,
+	  "power_limit": 90,
+	  "focus": "中期高潮，救赎路线可提前戳穿地下实验室阴谋"
+	},
+	{
+	  "night": 6,
+	  "stage": 3,
+	  "stage_name": "第三阶段：收束与高潮",
+	  "anomaly_min": 13,
+	  "anomaly_max": 15,
+	  "action_points": 16,
+	  "power_limit": 85,
+	  "focus": "终局收束开始，按被替换 NPC 条件触发【蛊声幻影】"
+	},
+	{
+	  "night": 7,
+	  "stage": 3,
+	  "stage_name": "第三阶段：收束与高潮",
+	  "anomaly_min": 15,
+	  "anomaly_max": 17,
+	  "action_points": 16,
+	  "power_limit": 80,
+	  "focus": "实验烟雾弹戳破与至亲蛊惑突袭"
+	},
+	{
+	  "night": 8,
+	  "stage": 3,
+	  "stage_name": "第三阶段：收束与高潮",
+	  "anomaly_min": 16,
+	  "anomaly_max": 18,
+	  "action_points": 18,
+	  "power_limit": 80,
+	  "focus": "全院防线总清算，分流三大高潮演出，收束 9 类主线结局"
+	}
+  ]
+}

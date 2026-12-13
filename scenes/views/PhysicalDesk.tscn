@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/views/PhysicalDesk.gd" id="1_desk"]
+
+[node name="PhysicalDesk" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_desk")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 24
+
+[node name="Grid" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ManualPanel" type="VBoxContainer" parent="Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="ManualTitle" type="Label" parent="Margin/Grid/ManualPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "《纸质版夜班值守条例》（含前任红笔批注）"
+
+[node name="ManualText" type="RichTextLabel" parent="Margin/Grid/ManualPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "1. 夜班时间为 00:00 至 06:00，所有电子异常须与 HIS 病历及排班表交叉核对。
+2. [color=#e53e3e]【红笔批注】电子系统被篡改时，一切以本纸质条例为最终基准。[/color]
+3. 发现普通异常请及时上报；[color=#e53e3e]【红笔批注】B2 地下室相关异常千万别盲目上报给院长，先留底！[/color]
+4. 遇到工牌底色异常或同一身影重复巡逻，切勿直接开门。"
+
+[node name="ToolsPanel" type="VBoxContainer" parent="Margin/Grid"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ToolsTitle" type="Label" parent="Margin/Grid/ToolsPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "保安室物理桌面物品"
+
+[node name="BtnPhone" type="Button" parent="Margin/Grid/ToolsPanel"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "拿起红色内线座机"
+
+[node name="BtnBreaker" type="Button" parent="Margin/Grid/ToolsPanel"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "检查物理电闸盒"
+
+[node name="BtnSmartphone" type="Button" parent="Margin/Grid/ToolsPanel"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "查看个人智能手机（院外亲友消息）"
+
+[node name="DeskFeedback" type="RichTextLabel" parent="Margin/Grid/ToolsPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "桌面物品就绪。点击上方物品进行交互。"

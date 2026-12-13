@@ -1,0 +1,157 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/SecurityRoom.gd" id="1_secroom"]
+[ext_resource type="PackedScene" path="res://scenes/views/OSDesktop.tscn" id="2_os"]
+[ext_resource type="PackedScene" path="res://scenes/views/PassThroughWindow.tscn" id="3_win"]
+[ext_resource type="PackedScene" path="res://scenes/views/PhysicalDesk.tscn" id="4_desk"]
+
+[node name="SecurityRoom" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_secroom")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.04, 0.05, 1)
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 0
+
+[node name="TopHUD" type="PanelContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+
+[node name="HUDVBox" type="VBoxContainer" parent="MainLayout/TopHUD"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HUDRow" type="HBoxContainer" parent="MainLayout/TopHUD/HUDVBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="NightLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "第 1 夜 | 第一阶段：熟悉与基准"
+
+[node name="ClockLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.82, 0.77, 1)
+theme_override_font_sizes/font_size = 20
+text = "00:00 / 06:00"
+
+[node name="FatigueLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.45, 1)
+theme_override_font_sizes/font_size = 18
+text = "【清醒】精神尚可"
+
+[node name="ResourceLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "电力: 20/100 | 误报: 0/3 | 警戒度: 0% | 防线: 100%"
+horizontal_alignment = 2
+
+[node name="WeightsLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.8, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "三元实时权重 -> 系统干扰: 0% | 感官恐怖幻觉: 0% | 认知判断幻觉: 0%"
+
+[node name="ViewContainer" type="Control" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OSDesktop" parent="MainLayout/ViewContainer" instance=ExtResource("2_os")]
+layout_mode = 1
+
+[node name="PassThroughWindow" parent="MainLayout/ViewContainer" instance=ExtResource("3_win")]
+visible = false
+layout_mode = 1
+
+[node name="PhysicalDesk" parent="MainLayout/ViewContainer" instance=ExtResource("4_desk")]
+visible = false
+layout_mode = 1
+
+[node name="BottomViewBar" type="PanelContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+
+[node name="NavRow" type="HBoxContainer" parent="MainLayout/BottomViewBar"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="BtnDesktop" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
+custom_minimum_size = Vector2(230, 40)
+layout_mode = 2
+text = "[1] 主视角：监控与安防 OS"
+
+[node name="BtnWindow" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
+custom_minimum_size = Vector2(230, 40)
+layout_mode = 2
+text = "[2] 上/右视角：物理传递窗"
+
+[node name="BtnDesk" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+text = "[3] 下视角：物理桌面(绝对真实)"
+
+[node name="BtnAdvanceTime" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+text = "快进 30 分钟"
+
+[node name="BtnTestNight8" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+text = "[测试:直达第8夜保底]"
+
+[node name="OverlayPanel" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.82)
+
+[node name="Center" type="CenterContainer" parent="OverlayPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="VBoxContainer" parent="OverlayPanel/Center"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="OverlayTitle" type="Label" parent="OverlayPanel/Center/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "夜班结束"
+horizontal_alignment = 1
+
+[node name="OverlayDetail" type="Label" parent="OverlayPanel/Center/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="OverlayActionButton" type="Button" parent="OverlayPanel/Center/Box"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "继续"

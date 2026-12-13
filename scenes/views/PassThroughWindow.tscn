@@ -1,0 +1,64 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/views/PassThroughWindow.gd" id="1_win"]
+
+[node name="PassThroughWindow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_win")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "上/右视角：物理传递窗与百叶窗"
+horizontal_alignment = 1
+
+[node name="WindowFrame" type="ColorRect" parent="Center/Box"]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+color = Color(0.08, 0.1, 0.12, 1)
+
+[node name="WindowStatusLabel" type="Label" parent="Center/Box/WindowFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "百叶窗状态：已拉下\n（打开百叶窗可核验来访者纸质工作牌的照片底色与钢印，但可能暴露在窗口偷窥风险下）"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ButtonRow" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="BtnToggleBlinds" type="Button" parent="Center/Box/ButtonRow"]
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+text = "拉开 / 拉下百叶窗"
+
+[node name="BtnInspectBadge" type="Button" parent="Center/Box/ButtonRow"]
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+text = "核验纸质工作牌（绝对真实）"
+
+[node name="BtnTakeSupply" type="Button" parent="Center/Box/ButtonRow"]
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+text = "接收夜宵/热饮补给"

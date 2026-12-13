@@ -1,0 +1,172 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/views/OSDesktop.gd" id="1_osdesktop"]
+
+[node name="OSDesktop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_osdesktop")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="OSTabs" type="TabContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="监控终端 (CCTV)" type="HBoxContainer" parent="Margin/OSTabs"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AnomalyList" type="ItemList" parent="Margin/OSTabs/监控终端 (CCTV)"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+
+[node name="DetailBox" type="VBoxContainer" parent="Margin/OSTabs/监控终端 (CCTV)"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="CameraTitle" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "请选择左侧监控异常条目"
+
+[node name="CameraFeedPlaceholder" type="ColorRect" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+color = Color(0.06, 0.09, 0.1, 1)
+
+[node name="FeedText" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedPlaceholder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "[ LIVE CCTV FEED - 画面渲染占位 / 感官幻觉激活时角落可能闪现黑影 ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PhantomShadow" type="ColorRect" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedPlaceholder"]
+visible = false
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 92.0
+offset_bottom = 140.0
+color = Color(0.02, 0.02, 0.03, 0.88)
+
+[node name="DescriptionLabel" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = ""
+
+[node name="ActionRow" type="HBoxContainer" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnIgnore" type="Button" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/ActionRow"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "放行 / 忽略"
+
+[node name="BtnArchive" type="Button" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/ActionRow"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "留底归档(不上报)"
+
+[node name="BtnLockdown" type="Button" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/ActionRow"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "锁死防火门警戒"
+
+[node name="BtnReport" type="Button" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/ActionRow"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "正式上报院方"
+
+[node name="LogLabel" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.85, 0.72, 1)
+text = "系统就绪（普通调查操作不消耗精力）。"
+
+[node name="HIS 电子病历库" type="VBoxContainer" parent="Margin/OSTabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SearchRow" type="HBoxContainer" parent="Margin/OSTabs/HIS 电子病历库"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SearchInput" type="LineEdit" parent="Margin/OSTabs/HIS 电子病历库/SearchRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "输入床号或姓名（例如：302 / 304）查询病史与用药记录..."
+
+[node name="SearchButton" type="Button" parent="Margin/OSTabs/HIS 电子病历库/SearchRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "检索病历"
+
+[node name="BtnRecheck" type="Button" parent="Margin/OSTabs/HIS 电子病历库/SearchRow"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+text = "定睛二次核验(破除认知错觉)"
+
+[node name="HISResult" type="RichTextLabel" parent="Margin/OSTabs/HIS 电子病历库"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "HIS 电子病历库已连接。恍惚/濒临极限时屏幕文本可能出现瞬时认知错觉，可点击【定睛二次核验】或切至[3]物理桌面破除。"
+
+[node name="院内内网与门禁中控" type="VBoxContainer" parent="Margin/OSTabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="InfoLabel" type="Label" parent="Margin/OSTabs/院内内网与门禁中控"]
+layout_mode = 2
+text = "远程锁死防火门与强光照明会增加实时电力负载，请勿超过本夜电力上限。"
+
+[node name="BtnToggleFireDoor" type="CheckButton" parent="Margin/OSTabs/院内内网与门禁中控"]
+layout_mode = 2
+text = "锁死 B1/一楼 防火门（+25 电力负载）"
+
+[node name="BtnToggleCorridorLight" type="CheckButton" parent="Margin/OSTabs/院内内网与门禁中控"]
+layout_mode = 2
+text = "开启急诊通道应急强光（+15 电力负载）"
+
+[node name="AccessLog" type="Label" parent="Margin/OSTabs/院内内网与门禁中控"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.78, 0.45, 1)
+text = "门禁中控状态：正常。"
+
+[node name="NetSniffer_v1.4" type="VBoxContainer" parent="Margin/OSTabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SnifferHeader" type="Label" parent="Margin/OSTabs/NetSniffer_v1.4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.9, 0.55, 1)
+text = "NetSniffer_v1.4 — 前任保安（陈默）遗留越权嗅探工具"
+
+[node name="BtnSniff" type="Button" parent="Margin/OSTabs/NetSniffer_v1.4"]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "扫描加密邮件与被删录像"
+
+[node name="SnifferOutput" type="RichTextLabel" parent="Margin/OSTabs/NetSniffer_v1.4"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "> 等待嗅探指令...\n> 提示：二周目将解锁深层日志与频谱异常滤镜。"

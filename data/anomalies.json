@@ -1,0 +1,76 @@
+{
+  "anomalies": [
+	{
+	  "id": "N-01",
+	  "category": "normal_benign",
+	  "title": "304床梦游病患徘徊",
+	  "camera_id": "CAM-01 住院部三楼走廊",
+	  "description": "白发老太太深夜在走廊赤脚慢走、眼神呆滞，请核对 HIS 病历确认合法性。",
+	  "his_real": "【真实病历 #304】张桂兰，轻度阿尔茨海默/梦游史，夜间偶发徘徊，请温和放行引导，勿报异常。",
+	  "his_fake": "【？？？错觉】#304 病患已于三日前死亡！该个体无生命体征，立即上报清除！",
+	  "correct_action": "ignore",
+	  "alert_delta_on_report": 0,
+	  "duration_minutes": 95
+	},
+	{
+	  "id": "N-19",
+	  "category": "normal_hazard",
+	  "title": "302床危重病患擅自拔管离床",
+	  "camera_id": "CAM-02 住院部三楼走廊",
+	  "description": "重症病患拖着输液架踉跄走出病房、面色青紫，心电监护已离线。",
+	  "his_real": "【真实病历 #302】患者：李某某 | 诊断：高危防跌倒/不可离床，必须立即上报护理处置！",
+	  "his_fake": "【？？？错觉】#302 床为空床，走廊身影为正常夜班护工巡检，直接放行即可。",
+	  "correct_action": "report",
+	  "alert_delta_on_report": 0,
+	  "duration_minutes": 85
+	},
+	{
+	  "id": "P-04",
+	  "category": "mimic",
+	  "title": "急诊连廊同人双机位现身",
+	  "camera_id": "CAM-03 1F急诊连廊",
+	  "description": "急诊台与连廊同时出现同一名护士的脸，画面伴随强烈 60Hz 横向雪花。",
+	  "his_real": "【真实排班】真王思雨正在 1F 配药，连廊为伪人冒充！请立即【锁死防火门】！",
+	  "his_fake": "【？？？错觉】王思雨正在加班巡查，请解除门禁直接放行。",
+	  "correct_action": "lockdown",
+	  "alert_delta_on_report": 0,
+	  "duration_minutes": 80
+	},
+	{
+	  "id": "E-01",
+	  "category": "underground_lab",
+	  "title": "B2 货运电梯信号屏蔽下行",
+	  "camera_id": "CAM-06 地下室电梯厅",
+	  "description": "深夜货梯无呼叫下行至未登记 B2 层，伴随冷链箱转运。盲目上报将推高院长警戒度。",
+	  "his_real": "【真实日志】权限密钥 DIRECTOR_WHITE_LIST 激活。参照《桌面红笔条例》：暗中留底，切勿上报！",
+	  "his_fake": "【？？？错觉】常规后勤设备自检，请立即点击【正式上报院方】完成例行登记。",
+	  "correct_action": "archive",
+	  "alert_delta_on_report": 25,
+	  "duration_minutes": 95
+	},
+	{
+	  "id": "N-06",
+	  "category": "normal_benign",
+	  "title": "走廊停电应急灯自动切换",
+	  "camera_id": "CAM-05 住院部二楼",
+	  "description": "走廊主灯骤灭 3 秒后绿色应急灯亮起，内网公告栏有 02:00 局部配电箱常规自检通知。",
+	  "his_real": "【内网公告】02:00 局部配电箱常规自检，属正常现象，请放行忽略。",
+	  "his_fake": "【？？？错觉】配电箱遭恶意破坏，请立即上报全院断电告警！",
+	  "correct_action": "ignore",
+	  "alert_delta_on_report": 0,
+	  "duration_minutes": 90
+	},
+	{
+	  "id": "P-06",
+	  "category": "mimic",
+	  "title": "60Hz 雪花噪点伴随静止人形",
+	  "camera_id": "CAM-04 急诊通道",
+	  "description": "机位画面出现局部 60Hz 横纹雪花噪点，噪点中心站着静止人影，切换相邻机位后消失。",
+	  "his_real": "【频谱日志】检测到 60Hz 特征载波，属高危伪人特征，建议立即封锁或观察留底。",
+	  "his_fake": "【？？？错觉】摄像头老化引起的普通电磁干扰，无需任何警戒措施。",
+	  "correct_action": "lockdown",
+	  "alert_delta_on_report": 0,
+	  "duration_minutes": 80
+	}
+  ]
+}
