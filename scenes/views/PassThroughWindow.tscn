@@ -1,6 +1,50 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/views/PassThroughWindow.gd" id="1_win"]
+[ext_resource type="Texture2D" path="res://assets/ui/bg_window_closed.jpg" id="2_closed"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame_border"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.02, 0.03, 0.04, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.56, 0.60, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status_bar"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.03, 0.05, 0.065, 0.86)
+border_width_top = 1
+border_color = Color(0.26, 0.72, 0.68, 0.75)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blinds_btn"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.09, 0.24, 0.27, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.86, 0.80, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="PassThroughWindow" type="Control"]
 layout_mode = 3
@@ -11,54 +55,108 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_win")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Backdrop" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.04, 1)
 
-[node name="Box" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(720, 0)
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Title" type="Label" parent="Center/Box"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "上/右视角：物理传递窗与百叶窗"
-horizontal_alignment = 1
-
-[node name="WindowFrame" type="ColorRect" parent="Center/Box"]
-custom_minimum_size = Vector2(0, 320)
-layout_mode = 2
-color = Color(0.08, 0.1, 0.12, 1)
-
-[node name="WindowStatusLabel" type="Label" parent="Center/Box/WindowFrame"]
+[node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-text = "百叶窗状态：已拉下\n（打开百叶窗可核验来访者纸质工作牌的照片底色与钢印，但可能暴露在窗口偷窥风险下）"
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 20
+
+[node name="Box" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Box/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 24
+text = "上/右视角：保安室物理传递窗与百叶窗"
+
+[node name="TruthBadge" type="Label" parent="Margin/Box/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+text = "[ 物理实体通道 · 纸质工牌钢印不受幻觉污染 ]"
+
+[node name="WindowPanel" type="PanelContainer" parent="Margin/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame_border")
+
+[node name="WindowFrame" type="Control" parent="Margin/Box/WindowPanel"]
+clip_contents = true
+layout_mode = 2
+
+[node name="WindowTexture" type="TextureRect" parent="Margin/Box/WindowPanel/WindowFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_closed")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StatusOverlay" type="PanelContainer" parent="Margin/Box/WindowPanel/WindowFrame"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -86.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_status_bar")
+
+[node name="WindowStatusLabel" type="Label" parent="Margin/Box/WindowPanel/WindowFrame/StatusOverlay"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.90, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 17
+text = "百叶窗状态：已拉下
+（打开百叶窗可核验来访者纸质工作牌的照片底色与钢印，但可能暴露在窗口偷窥风险下）"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="ButtonRow" type="HBoxContainer" parent="Center/Box"]
+[node name="ButtonRow" type="HBoxContainer" parent="Margin/Box"]
 layout_mode = 2
+theme_override_constants/separation = 18
 alignment = 1
-theme_override_constants/separation = 16
 
-[node name="BtnToggleBlinds" type="Button" parent="Center/Box/ButtonRow"]
-custom_minimum_size = Vector2(220, 46)
+[node name="BtnToggleBlinds" type="Button" parent="Margin/Box/ButtonRow"]
+custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
-text = "拉开 / 拉下百叶窗"
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_blinds_btn")
+text = "↕  拉开百叶窗"
 
-[node name="BtnInspectBadge" type="Button" parent="Center/Box/ButtonRow"]
-custom_minimum_size = Vector2(220, 46)
+[node name="BtnInspectBadge" type="Button" parent="Margin/Box/ButtonRow"]
+custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
-text = "核验纸质工作牌（绝对真实）"
+theme_override_font_sizes/font_size = 17
+text = "🪪  核验纸质工作牌（绝对真实）"
 
-[node name="BtnTakeSupply" type="Button" parent="Center/Box/ButtonRow"]
-custom_minimum_size = Vector2(220, 46)
+[node name="BtnTakeSupply" type="Button" parent="Margin/Box/ButtonRow"]
+custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
-text = "接收夜宵/热饮补给"
+theme_override_font_sizes/font_size = 17
+text = "☕  接收夜宵/热饮补给"

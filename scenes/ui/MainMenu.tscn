@@ -1,6 +1,51 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_mainmenu"]
+[ext_resource type="Texture2D" path="res://assets/ui/bg_main_menu.jpg" id="2_bg"]
+[ext_resource type="Shader" path="res://assets/shaders/cctv_crt.gdshader" id="3_crt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg_crt"]
+shader = ExtResource("3_crt")
+shader_parameter/scanline_intensity = 0.14
+shader_parameter/scanline_count = 320.0
+shader_parameter/noise_intensity = 0.04
+shader_parameter/interference_strength = 0.04
+shader_parameter/vignette_strength = 0.72
+shader_parameter/tint_color = Color(0.82, 0.94, 0.92, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_card"]
+content_margin_left = 40.0
+content_margin_top = 36.0
+content_margin_right = 40.0
+content_margin_bottom = 36.0
+bg_color = Color(0.032, 0.052, 0.068, 0.88)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.74, 0.70, 0.82)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_btn"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.08, 0.28, 0.30, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.90, 0.84, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -11,49 +56,139 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mainmenu")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="BackgroundImage" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_bg_crt")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.035, 0.047, 0.059, 1)
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DarkOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.028, 0.038, 0.46)
+
+[node name="TopStatusBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+grow_horizontal = 2
+
+[node name="TopRow" type="HBoxContainer" parent="TopStatusBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RecStatusLabel" type="Label" parent="TopStatusBar/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.32, 0.32, 1)
+theme_override_font_sizes/font_size = 15
+text = "● REC  |  CAM-NODE: ONLINE"
+
+[node name="TerminalIdLabel" type="Label" parent="TopStatusBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.54, 0.76, 0.78, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "HOSP-SEC-OS v4.5  //  市立中心医院夜间安防监控调度终端"
+horizontal_alignment = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(560, 0)
+[node name="MenuCard" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_card")
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MenuCard"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 54
+theme_override_constants/separation = 16
+
+[node name="BadgeLabel" type="Label" parent="CenterContainer/MenuCard/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.88, 0.82, 0.92)
+theme_override_font_sizes/font_size = 14
+text = "[ 绝密值班终端 // 2.5D 三视角模拟恐怖推理 ]"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuCard/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.99, 0.99, 1)
+theme_override_colors/font_shadow_color = Color(0.12, 0.58, 0.56, 0.45)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 56
 text = "夜班：行为异常"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MenuCard/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.56, 0.78, 0.76, 1)
-theme_override_font_sizes/font_size = 20
-text = "市立中心医院 · 夜间安防监控调度终端 (2.5D 三视角原型)"
+theme_override_colors/font_color = Color(0.62, 0.80, 0.80, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "市立中心医院 · 夜间安防监控调度终端"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Divider" type="HSeparator" parent="CenterContainer/MenuCard/VBoxContainer"]
 layout_mode = 2
 
-[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 56)
+[node name="DutyHint" type="Label" parent="CenterContainer/MenuCard/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.70, 0.78, 0.80, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "值班员：林深   |   值守时段：00:00 - 06:00   |   异常核验原则：以物理实体为准"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/MenuCard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/MenuCard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "开始第 1 夜值守（林深）"
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary_btn")
+text = "▶  开始第 1 夜值守（林深）"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 48)
+[node name="ManagerButton" type="Button" parent="CenterContainer/MenuCard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "退出终端"
+theme_override_font_sizes/font_size = 19
+text = "❖  线索 · 人物 · 事件可视化管理器"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuCard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "⏻  退出终端"
+
+[node name="BottomHintBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HintLabel" type="Label" parent="BottomHintBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.72, 0.75, 0.88)
+theme_override_font_sizes/font_size = 14
+text = "操作指南：点击右侧电脑屏幕进入 Windows 终端（微信 / 6路CCTV网格 / 医院HIS）   |   [ESC] 返回保安室工作台   |   [4] 线索人物图谱"
+horizontal_alignment = 1

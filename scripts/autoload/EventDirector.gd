@@ -31,6 +31,18 @@ func start_night_schedule(night_num: int) -> void:
 			"drain_reduce": 0.20
 		})
 
+	# 注册当夜人物事件（来自 data/character_events.json）
+	for ev in DataManager.get_events_for_night(night_num):
+		var ev_id := str(ev.get("id", ""))
+		if ev_id.is_empty() or GameState.completed_events.has(ev_id):
+			continue
+		TimeManager.schedule_timed_event(float(ev.get("trigger_minute", 120.0)), ev_id, {
+			"is_character_event": true,
+			"event_id": ev_id,
+			"title": "【人物事件】%s" % str(ev.get("title", "")),
+			"text": str(ev.get("description", ""))
+		})
+
 	_build_night_queue(night_num)
 	EventBus.active_anomalies_changed.emit(active_anomalies)
 
@@ -105,8 +117,9 @@ func resolve_anomaly(anomaly_id: String, action_id: String) -> String:
 	elif cat == "mimic":
 		if action_id == "lockdown":
 			GameState.archived_anomalies.append(anomaly_id)
-			GameState.unlock_clue("B1")
-			result_text = "[成功封锁] 阻断伪人异常 %s 渗透，已记录伪人特征线索 [B1]。" % title
+			var unlocked_b := GameState.unlock_next_clue_in_tier("B1")
+			var b_label := unlocked_b if unlocked_b != "" else "B1"
+			result_text = "[成功封锁] 阻断伪人异常 %s 渗透，已记录伪人特征线索 [%s]。" % [title, b_label]
 		elif action_id == "archive":
 			GameState.archived_anomalies.append(anomaly_id)
 			result_text = "[观察留底] 已记录伪人异常 %s 的行为规律。" % title
@@ -116,8 +129,9 @@ func resolve_anomaly(anomaly_id: String, action_id: String) -> String:
 	elif cat == "underground_lab":
 		if action_id == "archive":
 			GameState.archived_anomalies.append(anomaly_id)
-			GameState.unlock_clue("A1")
-			result_text = "[暗中留底] 已加密保存地下实验证据 %s，解锁线索 [A1]。" % title
+			var unlocked_a := GameState.unlock_next_clue_in_tier("A1")
+			var a_label := unlocked_a if unlocked_a != "" else "A1"
+			result_text = "[暗中留底] 已加密保存地下实验证据 %s，解锁线索 [%s]。" % [title, a_label]
 		else:
 			GameState.reported_anomalies.append(anomaly_id)
 			var alert_delta := int(item.get("alert_delta_on_report", 25))

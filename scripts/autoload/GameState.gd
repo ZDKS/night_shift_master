@@ -60,8 +60,10 @@ var lychee_turn: bool = false
 var lab_exposed_early: bool = false
 
 # --- 运行时数据副本 ---
-var unlocked_clues: Dictionary = {} # clue_id -> true
-var npc_states: Dictionary = {}     # npc_id -> Dictionary
+var unlocked_clues: Dictionary = {}   # clue_id -> true
+var npc_states: Dictionary = {}       # npc_id -> Dictionary
+var completed_events: Dictionary = {} # event_id -> choice_id
+var story_flags: Dictionary = {}      # flag_name -> Variant
 var archived_anomalies: Array[String] = []
 var reported_anomalies: Array[String] = []
 
@@ -79,9 +81,34 @@ func reset_new_game() -> void:
 	lab_exposed_early = false
 	unlocked_clues.clear()
 	npc_states.clear()
+	completed_events.clear()
+	story_flags.clear()
+	for clue in DataManager.clues:
+		if bool(clue.get("unlocked", false)):
+			unlocked_clues[str(clue.get("id", ""))] = true
 	for npc in DataManager.npcs:
-		npc_states[npc["id"]] = npc.duplicate(true)
+		var copy: Dictionary = npc.duplicate(true)
+		copy["affinity"] = int(copy.get("initial_affinity", copy.get("affinity", 50)))
+		npc_states[str(copy["id"])] = copy
 	start_night(1)
+
+func sync_from_data_manager() -> void:
+	var valid_npc_ids: Dictionary = {}
+	for npc in DataManager.npcs:
+		var nid := str(npc.get("id", ""))
+		if nid.is_empty():
+			continue
+		valid_npc_ids[nid] = true
+		if not npc_states.has(nid):
+			npc_states[nid] = npc.duplicate(true)
+		else:
+			var existing: Dictionary = npc_states[nid]
+			for k in npc.keys():
+				if k != "affinity" and k != "promoted" and k != "replaced" and k != "alive":
+					existing[k] = npc[k]
+	for old_id in npc_states.keys():
+		if not valid_npc_ids.has(old_id):
+			npc_states.erase(old_id)
 
 func start_night(night_num: int) -> void:
 	current_night = clampi(night_num, 1, MAX_NIGHTS)
@@ -200,9 +227,9 @@ func _get_current_route_split() -> Vector3:
 		return Vector3(0.50, 0.35, 0.15) # 与虎谋皮 / 顺水推舟
 	if lab_exposed_early and lychee_turn:
 		return Vector3(0.35, 0.35, 0.30) # 破晓生还
-	if unlocked_clues.has("A3") and not unlocked_clues.has("B3"):
+	if has_clue_tier("A3") and not has_clue_tier("B3"):
 		return Vector3(0.35, 0.20, 0.45) # 明诛暗纵 / 替罪入局
-	if unlocked_clues.has("B3"):
+	if has_clue_tier("B3"):
 		return Vector3(0.60, 0.30, 0.10) # 孤岛沦陷 / 人间蒸发
 	return Vector3(0.20, 0.45, 0.35)     # 安稳下班
 
@@ -252,15 +279,127 @@ func unlock_clue(clue_id: String) -> void:
 		unlocked_clues[clue_id] = true
 		EventBus.clue_unlocked.emit(clue_id)
 
+func set_clue_unlocked(clue_id: String, is_unlocked: bool) -> void:
+	if is_unlocked:
+		unlock_clue(clue_id)
+	else:
+		if unlocked_clues.has(clue_id):
+			unlocked_clues.erase(clue_id)
+			EventBus.clue_unlocked.emit(clue_id)
+
+func unlock_next_clue_in_tier(tier: String) -> String:
+	for clue in DataManager.clues:
+		if str(clue.get("tier", "")) == tier:
+			var cid := str(clue.get("id", ""))
+			if not unlocked_clues.has(cid):
+				unlock_clue(cid)
+				return cid
+	return ""
+
+func has_clue_tier(tier: String) -> bool:
+	if unlocked_clues.has(tier):
+		return true
+	for cid in unlocked_clues.keys():
+		if str(cid).begins_with(tier + "-"):
+			return true
+	return false
+
+func get_clue_count_by_tier(tier: String) -> int:
+	var count := 0
+	for clue in DataManager.clues:
+		if str(clue.get("tier", "")) == tier and unlocked_clues.has(str(clue.get("id", ""))):
+			count += 1
+	return count
+
+func get_npc_affinity_grade(affinity: int) -> String:
+	if affinity < 25:
+		return "【排斥 / 戒备】"
+	elif affinity < 50:
+		return "【疏离 / 观望】"
+	elif affinity < 80:
+		return "【信任 / 默契】"
+	return "【生死托付】"
+
 func change_npc_affinity(npc_id: String, delta: int) -> void:
 	if not npc_states.has(npc_id):
 		return
 	var current := int(npc_states[npc_id].get("affinity", 50))
 	var updated := clampi(current + delta, 0, 100)
 	npc_states[npc_id]["affinity"] = updated
+	if bool(npc_states[npc_id].get("promotable", false)):
+		var threshold := int(npc_states[npc_id].get("promotion_threshold", 70))
+		if updated >= threshold:
+			npc_states[npc_id]["promoted"] = true
 	EventBus.npc_affinity_changed.emit(npc_id, updated)
+	EventBus.npc_state_changed.emit(npc_id)
+
+func set_npc_field(npc_id: String, field: String, value: Variant) -> void:
+	if not npc_states.has(npc_id):
+		return
+	npc_states[npc_id][field] = value
+	if field == "affinity":
+		var aff := clampi(int(value), 0, 100)
+		npc_states[npc_id]["affinity"] = aff
+		if bool(npc_states[npc_id].get("promotable", false)):
+			var threshold := int(npc_states[npc_id].get("promotion_threshold", 70))
+			if aff >= threshold:
+				npc_states[npc_id]["promoted"] = true
+		EventBus.npc_affinity_changed.emit(npc_id, aff)
+	EventBus.npc_state_changed.emit(npc_id)
 
 func is_npc_refusing_crisis_help(npc_id: String) -> bool:
 	if not npc_states.has(npc_id):
 		return false
 	return int(npc_states[npc_id].get("affinity", 50)) < AFFINITY_REFUSAL_THRESHOLD
+
+func apply_character_event_choice(event_id: String, choice_id: String) -> String:
+	var ev := DataManager.get_character_event(event_id)
+	if ev.is_empty():
+		return "未找到人物事件：%s" % event_id
+	var chosen: Dictionary = {}
+	for ch in ev.get("choices", []):
+		if str(ch.get("id", "")) == choice_id:
+			chosen = ch
+			break
+	if chosen.is_empty():
+		return "未找到事件分支：%s" % choice_id
+
+	var aff_changes: Dictionary = chosen.get("affinity_changes", {})
+	for nid in aff_changes.keys():
+		change_npc_affinity(str(nid), int(aff_changes[nid]))
+
+	for cid in chosen.get("unlock_clues", []):
+		unlock_clue(str(cid))
+
+	var energy_rew := float(chosen.get("energy_reward", 0.0))
+	if energy_rew > 0.0:
+		apply_external_energy_reward(energy_rew, 0.0)
+
+	var alert_delta := int(chosen.get("dean_alert_delta", 0))
+	if alert_delta != 0:
+		add_dean_alert(alert_delta, has_clue_tier("A4"))
+
+	var flags: Dictionary = chosen.get("flags", {})
+	for fk in flags.keys():
+		var fv = flags[fk]
+		story_flags[fk] = fv
+		if fk == "lychee_turn":
+			lychee_turn = bool(fv)
+		elif fk == "lab_exposed_early":
+			lab_exposed_early = bool(fv)
+		elif fk == "lure_suscept":
+			lure_suscept = bool(fv)
+		elif fk == "inst_stance_plus":
+			inst_stance += int(fv)
+		elif str(fk).ends_with("_replaced") and bool(fv):
+			var target_npc := str(fk).trim_suffix("_replaced")
+			set_npc_field(target_npc, "replaced", true)
+		elif str(fk).ends_with("_dead") and bool(fv):
+			var target_npc := str(fk).trim_suffix("_dead")
+			set_npc_field(target_npc, "alive", false)
+
+	completed_events[event_id] = choice_id
+	var result_text := str(chosen.get("result_text", "事件已结算。"))
+	EventBus.character_event_resolved.emit(event_id, choice_id, result_text)
+	EventBus.resources_updated.emit()
+	return result_text

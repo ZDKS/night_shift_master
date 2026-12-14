@@ -36,6 +36,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="夜班：行为异常"
 
+[gui]
+
+theme/custom="res://assets/theme/security_os_theme.tres"
+
 [input]
 
 view_desktop={

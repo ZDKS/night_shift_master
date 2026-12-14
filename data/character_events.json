@@ -1,0 +1,766 @@
+{
+  "character_events": [
+    {
+      "id": "EV_N1_CHENMO_NOTES",
+      "title": "前任红笔批注与 NetSniffer 遗留",
+      "npc_ids": ["chen_mo"],
+      "night_min": 1,
+      "night_max": 1,
+      "trigger_minute": 45,
+      "event_type": "clue_verify",
+      "event_type_label": "线索核验",
+      "description": "在物理桌面翻开《夜班安防纸质条例》时，发现前任保安陈默留下的红笔批注，以及桌面隐藏工具 NetSniffer_v1.4 的说明便签。",
+      "min_affinity": 0,
+      "required_clues": [],
+      "refusal_outcome": "若无视纸质红笔批注轻信被篡改的电子公告，陈默后门日志信任度下降。",
+      "choices": [
+        {
+          "id": "follow_red_notes",
+          "label": "严格遵循纸质红笔批注并静默留底",
+          "affinity_changes": {"chen_mo": 10},
+          "unlock_clues": ["A1-05"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "你按红笔提示比对货梯运行日志，发现了未标明楼层的底层跳段（解锁 A1-05），陈默后门信任度提升。"
+        },
+        {
+          "id": "ignore_red_notes",
+          "label": "按电子公告常规上报货梯故障",
+          "affinity_changes": {"chen_mo": -15},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 10,
+          "flags": {},
+          "result_text": "工单被后勤秒速驳回，陈默留下的工具弹出警告：电子公告已不可信。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N1_DEAN_SNACK",
+      "title": "李崇明的深夜点心关心",
+      "npc_ids": ["li_chongming"],
+      "night_min": 1,
+      "night_max": 2,
+      "trigger_minute": 90,
+      "event_type": "daily_bond",
+      "event_type_label": "日常互动",
+      "description": "荣誉院长李崇明温文尔雅地路过传递窗，递来一盒热气腾腾的桂花糕，温和询问新来的夜班保安是否适应医院夜晚的安静。",
+      "min_affinity": 0,
+      "required_clues": [],
+      "refusal_outcome": "若好感过低，院长不再在传递窗寒暄，转而冷漠审视。",
+      "choices": [
+        {
+          "id": "accept_politely",
+          "label": "礼貌接下点心并得体汇报日常巡检",
+          "affinity_changes": {"li_chongming": 10},
+          "unlock_clues": [],
+          "energy_reward": 15,
+          "dean_alert_delta": -5,
+          "flags": {},
+          "result_text": "李崇明满意点头离去，你吃下热糕点恢复精力 +15，院长对你放松警惕。"
+        },
+        {
+          "id": "question_b2",
+          "label": "顺口打探昨晚地下电梯与冷链车的去向",
+          "affinity_changes": {"li_chongming": -20},
+          "unlock_clues": ["A1-02"],
+          "energy_reward": 0,
+          "dean_alert_delta": 20,
+          "flags": {},
+          "result_text": "李崇明笑容微僵，淡淡提醒“做好分内事”。虽然确认了冷链车异常（A1-02），但院方警戒度飙升。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N1_FAMILY_BASELINE",
+      "title": "院外亲友深夜来电与生活暗语基准",
+      "npc_ids": ["su_wan", "lin_ma"],
+      "night_min": 1,
+      "night_max": 2,
+      "trigger_minute": 150,
+      "event_type": "daily_bond",
+      "event_type_label": "日常互动",
+      "description": "物理桌面的个人手机连续震动：苏晚发来深夜碎念，林妈也打来电话叮嘱夜班别饿肚子。趁信号清晰，你可以借此建立亲友说话习惯与生活暗语基准。",
+      "min_affinity": 0,
+      "required_clues": [],
+      "refusal_outcome": "冷战/失联后将失去判断真假亲友的生活暗语基准。",
+      "choices": [
+        {
+          "id": "warm_reply",
+          "label": "耐心接听林妈电话并温和回复苏晚报平安",
+          "affinity_changes": {"su_wan": 8, "lin_ma": 10},
+          "unlock_clues": ["B1-01"],
+          "energy_reward": 20,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "熟悉的口头禅与专属暗语令你安心（精力 +20），并记住了辨别模仿话术的基准（解锁 B1-01）。"
+        },
+        {
+          "id": "dismiss_calls",
+          "label": "工作太忙直接挂断电话并对消息已读不回",
+          "affinity_changes": {"su_wan": -15, "lin_ma": -15},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "手机屏幕暗了下去，苏晚发来一个句号，林妈沉默挂断。你隐约感到一丝不安。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N2_ZHANG_WANDER",
+      "title": "304床张桂兰深夜走廊走失",
+      "npc_ids": ["zhang_guilan", "wang_siyu"],
+      "night_min": 2,
+      "night_max": 2,
+      "trigger_minute": 110,
+      "event_type": "promotion",
+      "event_type_label": "晋升任务",
+      "description": "监控拍到 304 床老太太张桂兰赤脚站在昏暗走廊，对着空荡的拐角嘀咕“穿白衣服的人没有影子”。HIS 病历显示她有轻度阿尔茨海默病。",
+      "min_affinity": 0,
+      "required_clues": [],
+      "refusal_outcome": "张桂兰受惊对监控广播产生强烈恐惧，好感度暴跌。",
+      "choices": [
+        {
+          "id": "gentle_guide",
+          "label": "不上报违规，温和通知王思雨送老人回房",
+          "affinity_changes": {"zhang_guilan": 28, "wang_siyu": 8},
+          "unlock_clues": ["B1-06"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "张桂兰安心回房前朝监控镜头挥了挥手（好感 +28，接近晋升线），并留下对异常生理违和的初步印象（B1-06）。"
+        },
+        {
+          "id": "report_intruder",
+          "label": "按异常人员立即上报护理部追责",
+          "affinity_changes": {"zhang_guilan": -18, "wang_siyu": -10},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "护理部斥责导致老人极度受惊，王思雨也埋怨你太死板。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N2_ZHENG_AUDIT",
+      "title": "检验科冷库账实偏差与郑凯的恳求",
+      "npc_ids": ["zheng_kai", "shen_qing"],
+      "night_min": 2,
+      "night_max": 3,
+      "trigger_minute": 165,
+      "event_type": "promotion",
+      "event_type_label": "晋升任务",
+      "description": "检验科技术员郑凯发来内网私信，发现冷库与非标试剂账实严重偏差，但恳求你先别正式上报院方，否则他会被上级约谈背锅。",
+      "min_affinity": 0,
+      "required_clues": [],
+      "refusal_outcome": "郑凯切断一切私下数据共享。",
+      "choices": [
+        {
+          "id": "hide_audit_archive",
+          "label": "帮郑凯隐瞒查阅记录，仅暗中留底异常单据",
+          "affinity_changes": {"zheng_kai": 20, "shen_qing": 10},
+          "unlock_clues": ["A1-03", "A1-04", "A1-06"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "郑凯长舒一口气，偷偷把完整的异常货单与冷库能耗记录传给了你（解锁 A1-03/04/06）。"
+        },
+        {
+          "id": "report_immediately",
+          "label": "立即正式上报异常出库单",
+          "affinity_changes": {"zheng_kai": -25, "shen_qing": -12},
+          "unlock_clues": ["A1-03"],
+          "energy_reward": 0,
+          "dean_alert_delta": 15,
+          "flags": {},
+          "result_text": "郑凯当晚被上级约谈，彻底锁死了检验科数据端口；院长警戒度上升。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N2_SHENXIAOYU_DELIVERY",
+      "title": "深夜外卖骑手沈小宇的走廊提醒",
+      "npc_ids": ["shen_xiaoyu"],
+      "night_min": 2,
+      "night_max": 2,
+      "trigger_minute": 210,
+      "event_type": "promotion",
+      "event_type_label": "晋升任务",
+      "description": "年轻外卖骑手沈小宇提着夜宵赶到传递窗，急着抢单。此时你从监控看到后门通道正有一个步态僵硬的身影挡路。",
+      "min_affinity": 0,
+      "required_clues": [],
+      "refusal_outcome": "沈小宇认为保安故意刁难超时，直接拉黑医院订单。",
+      "choices": [
+        {
+          "id": "quick_verify_warn",
+          "label": "快速核验放行，并提醒他绕开后门危险走廊",
+          "affinity_changes": {"shen_xiaoyu": 18},
+          "unlock_clues": ["B1-03"],
+          "energy_reward": 10,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "沈小宇道谢后顺手塞给你一瓶功能饮料（精力 +10），表示以后经过医院外围会帮你多留心。"
+        },
+        {
+          "id": "delay_window",
+          "label": "反复卡住传递窗盘查导致订单超时",
+          "affinity_changes": {"shen_xiaoyu": -18},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "沈小宇气冲冲摔门离开，手机弹出超时扣款提示，好感大降。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N3_ZHOUMING_COVER",
+      "title": "急诊装醉调查员周明遇安保盘查",
+      "npc_ids": ["zhou_ming"],
+      "night_min": 3,
+      "night_max": 3,
+      "trigger_minute": 120,
+      "event_type": "promotion",
+      "event_type_label": "晋升任务",
+      "description": "急诊大厅一名“醉汉”其实是在暗访医院失踪病患的调查员周明。巡逻人员正准备将其架走，他朝监控摄像头比了个求助暗号。",
+      "min_affinity": 0,
+      "required_clues": [],
+      "refusal_outcome": "周明被架走并认定你是院方走狗，后续拒绝听取任何逃生建议。",
+      "choices": [
+        {
+          "id": "cover_and_share",
+          "label": "替周明打掩护支开盘查，并共享部分 A1/A2 异常记录",
+          "affinity_changes": {"zhou_ming": 35},
+          "unlock_clues": ["A2-03"],
+          "energy_reward": 0,
+          "dean_alert_delta": 5,
+          "flags": {},
+          "result_text": "周明脱身后发来加密短信表示信任，并将无名氏失踪转归线索（A2-03）共享给你（周明好感 +35，可晋升！）。"
+        },
+        {
+          "id": "report_drunk",
+          "label": "上报“急诊醉汉闹事”让安保将其清出医院",
+          "affinity_changes": {"zhou_ming": -25},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": -5,
+          "flags": {},
+          "result_text": "周明被架出大门时冷冷盯了一眼监控镜头，你失去了外部暗访线。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N3_LIN_SIGNATURE_CHAIN",
+      "title": "《涅槃计划》与林致远双重交叉认证",
+      "npc_ids": ["lin_zhiyuan", "chen_mo"],
+      "night_min": 3,
+      "night_max": 4,
+      "trigger_minute": 195,
+      "event_type": "clue_verify",
+      "event_type_label": "线索核验",
+      "description": "NetSniffer_v1.4 截获了《涅槃计划》审批草稿与 ERR_USER 涂黑领单。你可以调取门禁刷卡时间轴与走廊监控，完成针对林致远的二次交叉核验。",
+      "min_affinity": 0,
+      "required_clues": ["A1-01"],
+      "refusal_outcome": "仅凭残缺单据无法锁定签字人。",
+      "choices": [
+        {
+          "id": "cross_verify_lin",
+          "label": "交叉核验门禁时间轴与设备工位号（双重认证）",
+          "affinity_changes": {"chen_mo": 12},
+          "unlock_clues": ["A2-01", "A2-02", "A3-01", "A3-02"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "铁证如山：所有涂黑单据与匿名实验稿全部指向神经内科副主任林致远！（解锁 A3-01/A3-02）"
+        },
+        {
+          "id": "confront_lin",
+          "label": "直接打内线质问林致远审批合规性",
+          "affinity_changes": {"lin_zhiyuan": -15},
+          "unlock_clues": ["A2-05"],
+          "energy_reward": 0,
+          "dean_alert_delta": 15,
+          "flags": {},
+          "result_text": "林致远冷笑着挂断内线并加密了近期日志，院方警戒度提升。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N4_WANG_BADGE_CRISIS",
+      "title": "王思雨双重存在与工牌底色破绽",
+      "npc_ids": ["wang_siyu"],
+      "night_min": 4,
+      "night_max": 4,
+      "trigger_minute": 135,
+      "event_type": "crisis",
+      "event_type_label": "涉险危机",
+      "description": "【高危恐怖谷事件】监控一楼急诊台显示王思雨正在核对病历，同一秒传递窗外却响起敲击声——另一个“王思雨”微笑着要求你打开侧门让她进监控室躲雨！",
+      "min_affinity": 25,
+      "required_clues": [],
+      "refusal_outcome": "若王思雨好感 < 25，真王思雨因失望拒绝配合核验而独自冲入危险走廊，被伪人替换，第 6~8 夜将随机触发【蛊声幻影】。",
+      "choices": [
+        {
+          "id": "verify_badge_and_lock",
+          "label": "拉开百叶窗核验纸质工牌底色与钢印，识破假货并通知真身撤离",
+          "affinity_changes": {"wang_siyu": 15},
+          "unlock_clues": ["B1-04", "B3-01"],
+          "energy_reward": 10,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "窗外工牌照片底色发灰且无物理钢印！你果断落锁并通过内线引导真王思雨脱离危险，获得【双重存在时空铁证组】(B3-01)！"
+        },
+        {
+          "id": "open_door_mistake",
+          "label": "信以为真打开侧门放行",
+          "affinity_changes": {"wang_siyu": -30},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {"wang_siyu_replaced": true},
+          "result_text": "侧门刚开一条缝，窗外人影以非人角度折颈贴近！防线受损，王思雨在混乱中失联被替换。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N4_ZHANG_CORRIDOR_RESCUE",
+      "title": "【B2-01】张桂兰走廊遇险指认",
+      "npc_ids": ["zhang_guilan"],
+      "night_min": 4,
+      "night_max": 4,
+      "trigger_minute": 200,
+      "event_type": "crisis",
+      "event_type_label": "涉险危机",
+      "description": "三楼昏暗走廊，张桂兰被一个无门禁刷卡记录的“白大褂”逼进墙角！老人惊恐大喊：“那张脸是拼上去的、没有喘气声！”",
+      "min_affinity": 25,
+      "required_clues": [],
+      "refusal_outcome": "若好感 < 25，张桂兰将监控广播当成怪物，捂住耳朵反向逃进死胡同被替换。",
+      "choices": [
+        {
+          "id": "lock_corridor_rescue",
+          "label": "立即远程锁死隔离防火门并广播引导她躲进安全病房",
+          "affinity_changes": {"zhang_guilan": 25},
+          "unlock_clues": ["B2-01"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "防火门及时落下挡住异常身影！张桂兰成功获救并晋升为【直觉预警盟友】，解锁院内确认源 B2-01！"
+        },
+        {
+          "id": "hesitate_fail",
+          "label": "顾忌电力负载犹豫未落锁",
+          "affinity_changes": {"zhang_guilan": -25},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {"zhang_guilan_replaced": true},
+          "result_text": "走廊信号瞬间被 60Hz 雪花吞没，画面恢复时张桂兰已消失在镜头中。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N4_ZHOUYU_NIGHT_RETURN",
+      "title": "【B2-04】发小周宇夜归遇险求助",
+      "npc_ids": ["zhou_yu", "gu_xia"],
+      "night_min": 4,
+      "night_max": 5,
+      "trigger_minute": 250,
+      "event_type": "crisis",
+      "event_type_label": "涉险危机",
+      "description": "发小周宇来医院周边夜探返程，发来急促语音称街口有诡异徘徊者尾随！与此同时全城多点信号波动，背景交通音突然中断。",
+      "min_affinity": 25,
+      "required_clues": [],
+      "refusal_outcome": "若好感 < 25，周宇赌气单干头铁冲进盲区调查，迅速失联被替换。",
+      "choices": [
+        {
+          "id": "guide_escape_code",
+          "label": "核对两人专属暗语并冷静给出避开盲区的撤离路线",
+          "affinity_changes": {"zhou_yu": 15, "gu_xia": 12},
+          "unlock_clues": ["B2-04"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "周宇顺利甩开尾随者并传回遇险定位与同步录音，解锁院外确认源 B2-04！"
+        },
+        {
+          "id": "hang_up_mock",
+          "label": "觉得他胡言乱语直接挂断",
+          "affinity_changes": {"zhou_yu": -25},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {"zhou_yu_replaced": true},
+          "result_text": "通话在刺耳的 60Hz 杂音中中断，周宇失联并落入伪人替换池。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N4_ZHENG_FIREDOOR",
+      "title": "检验科防火门保护与 60Hz 频谱对照",
+      "npc_ids": ["zheng_kai"],
+      "night_min": 4,
+      "night_max": 5,
+      "trigger_minute": 170,
+      "event_type": "promotion",
+      "event_type_label": "晋升任务",
+      "description": "检验科走廊监控爆出剧烈 60Hz 雪花噪点，一个低温异常身影正朝正在加班整理数据的郑凯靠近。",
+      "min_affinity": 25,
+      "required_clues": [],
+      "refusal_outcome": "若好感 < 25，郑凯躲在储物柜拒绝按提示开启频谱监测或撤离。",
+      "choices": [
+        {
+          "id": "lock_lab_door",
+          "label": "提前锁闭检验科防火门并联动开启强光驱离",
+          "affinity_changes": {"zheng_kai": 25},
+          "unlock_clues": ["B1-05", "B3-02"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "郑凯惊魂未定却感激涕零，晋升为【技术检测盟友】并向你开放非人类生理/60Hz 频谱对照档案（B3-02）！"
+        },
+        {
+          "id": "ignore_lab",
+          "label": "忽略检验科告警优先保存电力",
+          "affinity_changes": {"zheng_kai": -20},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {"zheng_kai_replaced": true},
+          "result_text": "检验科内线彻底沉寂，你失去了宝贵的频谱技术支持。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N4_LIN_REPORT_CHOICE",
+      "title": "A3 烟雾弹陷阱：是否立即举报林致远？",
+      "npc_ids": ["lin_zhiyuan", "li_chongming"],
+      "night_min": 4,
+      "night_max": 5,
+      "trigger_minute": 280,
+      "event_type": "clue_verify",
+      "event_type_label": "线索核验",
+      "description": "你已通过双重交叉认证集齐指向林致远的 A3 证据链（签字链、Exec_02 调度、止损预案）。此时可选择立即向上级举报林致远，或按兵不动继续深挖更深层的资金母账。",
+      "min_affinity": 0,
+      "required_clues": ["A3-01", "A3-02"],
+      "refusal_outcome": "",
+      "choices": [
+        {
+          "id": "hold_and_dig_a4",
+          "label": "暂不打草惊蛇，继续追踪上级资金池与权限日志",
+          "affinity_changes": {"chen_mo": 10},
+          "unlock_clues": ["A3-03", "A3-04", "A3-05"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "你识破了过分完美的证据链背后可能藏着替罪羊，决定继续深挖 A4 级三重比对线索！"
+        },
+        {
+          "id": "report_lin_now",
+          "label": "直接提交 A3 证据举报林致远为幕后黑手",
+          "affinity_changes": {"lin_zhiyuan": -30, "li_chongming": 10},
+          "unlock_clues": ["A3-05"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {"reported_lin_early": true},
+          "result_text": "【明诛暗纵前兆】林致远被迅速停职调查，但李崇明却在监控角落露出意味深长的微笑……"
+        }
+      ]
+    },
+    {
+      "id": "EV_N4_ZHAO_HANDOVER",
+      "title": "赵建国晨间交接违和前兆与物理电闸提醒",
+      "npc_ids": ["zhao_jianguo"],
+      "night_min": 4,
+      "night_max": 5,
+      "trigger_minute": 325,
+      "event_type": "daily_bond",
+      "event_type_label": "日常互动",
+      "description": "临近交班，白班老保安赵建国拎着枸杞保温杯来敲传递窗。你敏锐注意到他今天敲窗节奏与往常略有不同，顺着暗号试探后，确认是真身且他特意提醒了配电房物理电闸的位置。",
+      "min_affinity": 25,
+      "required_clues": [],
+      "refusal_outcome": "若好感 < 25，赵建国放下保温杯转身甩锅，无视你的暗号提醒。",
+      "choices": [
+        {
+          "id": "respect_veteran",
+          "label": "顺着老规矩寒暄并虚心请教配电房物理电闸经验",
+          "affinity_changes": {"zhao_jianguo": 14},
+          "unlock_clues": ["B1-03", "A2-04"],
+          "energy_reward": 10,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "赵建国拍拍保温杯叮嘱你遇事别全信电子系统，留下了 B2 配电波动的经验判断（解锁 B1-03/A2-04）。"
+        },
+        {
+          "id": "question_zhao",
+          "label": "生硬质问他交接习惯并试图拉他卷入调查",
+          "affinity_changes": {"zhao_jianguo": -12},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "赵建国皱眉摆手：“按规矩拿钱干活，少拿怪事拉老头子下水。”"
+        }
+      ]
+    },
+    {
+      "id": "EV_N5_ZHOUMING_RESCUE",
+      "title": "【B2-03】周明卧底暴露求援",
+      "npc_ids": ["zhou_ming"],
+      "night_min": 5,
+      "night_max": 5,
+      "trigger_minute": 150,
+      "event_type": "crisis",
+      "event_type_label": "涉险危机",
+      "description": "周明发来紧急求救信号，背景中充斥着与院内监控完全同频的 60Hz 杂音！两个动作僵硬、机械复读问话的伪人正将他堵在后院消防通道。",
+      "min_affinity": 25,
+      "required_clues": [],
+      "refusal_outcome": "若好感 < 25，周明认定你是院方走狗，直接删除逃生路线短信并被围困。",
+      "choices": [
+        {
+          "id": "light_and_gate_rescue",
+          "label": "远程开启急诊通道应急强光并解锁消防侧门助其脱险",
+          "affinity_changes": {"zhou_ming": 25},
+          "unlock_clues": ["B2-03", "B2-06"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "周明成功摆脱尾随，晋升为【外部暗访盟友】并交付院外双源扩散印证（解锁 B2-03/B2-06）！"
+        },
+        {
+          "id": "refuse_rescue",
+          "label": "担心引火烧身不予接应",
+          "affinity_changes": {"zhou_ming": -30},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {"zhou_ming_replaced": true},
+          "result_text": "求救频道只剩下刺耳的 60Hz 电流声，周明失联。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N5_SHENXIAOYU_CHASE",
+      "title": "沈小宇后门遭伪人追击",
+      "npc_ids": ["shen_xiaoyu"],
+      "night_min": 4,
+      "night_max": 5,
+      "trigger_minute": 230,
+      "event_type": "promotion",
+      "event_type_label": "晋升任务",
+      "description": "后门监控拍到沈小宇的电动车在围墙外熄火，一名无影白衣人正以诡异步频紧追其后！",
+      "min_affinity": 25,
+      "required_clues": [],
+      "refusal_outcome": "若好感 < 25，沈小宇已彻底拉黑医院不再出现。",
+      "choices": [
+        {
+          "id": "drop_gate_and_flash",
+          "label": "迅速拉闸落杆挡住追击者并闪灯提示逃离方向",
+          "affinity_changes": {"shen_xiaoyu": 25},
+          "unlock_clues": ["B3-04"],
+          "energy_reward": 10,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "沈小宇顺利逃脱并晋升为【城市机动眼线】，传回围墙外与全城同步异象时间戳（解锁 B3-04）！"
+        },
+        {
+          "id": "do_nothing",
+          "label": "袖手旁观",
+          "affinity_changes": {"shen_xiaoyu": -25},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "沈小宇侥幸逃离后彻底拉黑了医院片区。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N5_DEAN_MOTHER_LEDGER",
+      "title": "A4 暗线浮现：最高母账与替罪防火墙",
+      "npc_ids": ["li_chongming", "lin_zhiyuan"],
+      "night_min": 5,
+      "night_max": 5,
+      "trigger_minute": 300,
+      "event_type": "clue_verify",
+      "event_type_label": "线索核验",
+      "description": "三重比对启动：通过资金池底层日志、白名单 U 盾物理插拔画面与密信协议，你发现林致远只是二级子账户签字人，真正的终极主谋是荣誉院长李崇明！",
+      "min_affinity": 0,
+      "required_clues": ["A3-01", "A3-02"],
+      "refusal_outcome": "",
+      "choices": [
+        {
+          "id": "complete_a4_ledger",
+          "label": "完成三重比对锁定李崇明主谋身份并全面戳穿地下实验阴谋",
+          "affinity_changes": {"chen_mo": 10},
+          "unlock_clues": ["A4-01", "A4-05"],
+          "energy_reward": 0,
+          "dean_alert_delta": 10,
+          "flags": {"lab_exposed_early": true},
+          "result_text": "【救赎路线关键里程碑】地下实验室阴谋被彻底戳穿！解锁 A4-01 与 A4-05。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N6_LIN_SOS",
+      "title": "B2 实验室沦陷：林致远狼狈求救",
+      "npc_ids": ["lin_zhiyuan"],
+      "night_min": 6,
+      "night_max": 6,
+      "trigger_minute": 115,
+      "event_type": "crisis",
+      "event_type_label": "涉险危机",
+      "description": "B2 地下实验区警报大作！一向傲慢的林致远满脸冷汗打通红色内线求救，声音发抖：“那些东西不是我们造的……它们冲进实验室了，快帮我开 B1 应急闸！”",
+      "min_affinity": 25,
+      "required_clues": [],
+      "refusal_outcome": "若好感 < 25，林致远死撑精英体面拒绝听从你的撤离路线，挂断内线并误入死角遇害。",
+      "choices": [
+        {
+          "id": "calm_guide_lin",
+          "label": "冷静指挥其走备用通道撤离，同时录下 B2 遭猎杀铁证",
+          "affinity_changes": {"lin_zhiyuan": 15},
+          "unlock_clues": ["B3-03"],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "林致远死里逃生并彻底放下傲慢，交出实验室原始设备清单，形成【B2 实验区反遭猎杀证据链】(B3-03)！"
+        },
+        {
+          "id": "ignore_lin_sos",
+          "label": "冷眼旁观拒不开闸",
+          "affinity_changes": {"lin_zhiyuan": -30},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {"lin_zhiyuan_dead": true},
+          "result_text": "内线传来重物倒地与 60Hz 啸叫，林致远在 B2 通道失联。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N6_DEAN_COLLAPSE",
+      "title": "【B2-02】培养舱本体与同脸伪人：李崇明执念崩塌",
+      "npc_ids": ["li_chongming"],
+      "night_min": 6,
+      "night_max": 6,
+      "trigger_minute": 220,
+      "event_type": "climax",
+      "event_type_label": "终局高潮",
+      "description": "B2 核心监控拍到令人窒息的一幕：00 号培养舱内发妻本体仍在沉睡，门外走廊却站着一张一模一样的脸。李崇明僵立原地崩溃低语：“我们的设备根本造不出这种东西……它不是她！”",
+      "min_affinity": 25,
+      "required_clues": ["A4-01"],
+      "refusal_outcome": "若李崇明好感 < 25，其彻底封闭沟通（lychee_turn 锁死为 0），认定你是妨碍救妻的疯子。",
+      "choices": [
+        {
+          "id": "persuade_dean_a404",
+          "label": "同屏推送 00 号舱心跳曲线与走廊监控（A4-04），劝其悬崖勒马",
+          "affinity_changes": {"li_chongming": 20},
+          "unlock_clues": ["A4-02", "A4-03", "A4-04", "B2-02", "B2-05"],
+          "energy_reward": 10,
+          "dean_alert_delta": -30,
+          "flags": {"lychee_turn": true},
+          "result_text": "李崇明看着同屏曲线泪流满面，执念彻底击碎并决心以最高白名单权限封死 B2 赎罪！（lychee_turn = true）"
+        },
+        {
+          "id": "deal_with_dean",
+          "label": "趁机拿实验把柄与其做利益交易，索取封口费与新合同",
+          "affinity_changes": {"li_chongming": 5},
+          "unlock_clues": ["B2-02"],
+          "energy_reward": 0,
+          "dean_alert_delta": -20,
+          "flags": {"inst_stance_plus": 40},
+          "result_text": "【与虎谋皮倾向】李崇明沙哑答应了你的条件，监控室的冷光似乎更暗了。"
+        }
+      ]
+    },
+    {
+      "id": "EV_N6_8_LURE_PHANTOM",
+      "title": "【蛊声幻影】被替换亲友/同伴温情劝诱突袭",
+      "npc_ids": ["su_wan", "lin_ma", "wang_siyu"],
+      "night_min": 6,
+      "night_max": 8,
+      "trigger_minute": 180,
+      "event_type": "lure",
+      "event_type_label": "蛊声幻影",
+      "description": "疲惫高压时段，手机与传递窗同时传来至亲或失联同伴极尽温柔委屈的声音：“我就在楼下门口，外面好冷，快把门禁开一下接我进去……”背景却隐约夹杂着 60Hz 低频电流声。",
+      "min_affinity": 0,
+      "required_clues": [],
+      "refusal_outcome": "",
+      "choices": [
+        {
+          "id": "resist_lure_code",
+          "label": "核对专属生活暗语与 60Hz 电流声，果断识破并锁死防线",
+          "affinity_changes": {},
+          "unlock_clues": ["B3-05"],
+          "energy_reward": 5,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "对方在暗语追问下瞬间露出机械复读破绽！你死死按住门禁锁，窗外黑影尖啸退去。"
+        },
+        {
+          "id": "fall_for_lure",
+          "label": "心软信以为真，按下门禁放行/拉开传递窗",
+          "affinity_changes": {},
+          "unlock_clues": [],
+          "energy_reward": 0,
+          "dean_alert_delta": 0,
+          "flags": {"lure_suscept": true},
+          "result_text": "【触发结局倾向：蛊声幻影】门锁弹开的瞬间，窗外熟悉的笑容诡异扭曲并贴紧玻璃……"
+        }
+      ]
+    },
+    {
+      "id": "EV_N7_JOINT_HANDBOOK",
+      "title": "汇总幸存者联合证言与核验手册",
+      "npc_ids": ["zhang_guilan", "zhou_ming", "zhou_yu", "chen_mo", "wang_siyu", "shen_qing", "zhao_jianguo"],
+      "night_min": 7,
+      "night_max": 7,
+      "trigger_minute": 260,
+      "event_type": "clue_verify",
+      "event_type_label": "线索核验",
+      "description": "第 7 夜黎明前，你将涉险亲历者证言、工牌/尾音/暗语实操判据以及陈默红笔批注整合为《联合核验手册》，分发给所有存活且信任你的同伴。",
+      "min_affinity": 50,
+      "required_clues": ["B3-01", "B3-02"],
+      "refusal_outcome": "",
+      "choices": [
+        {
+          "id": "distribute_handbook",
+          "label": "通过加密内网与群聊同步全量核验手册",
+          "affinity_changes": {"wang_siyu": 10, "shen_qing": 10, "zhao_jianguo": 10},
+          "unlock_clues": ["B3-05"],
+          "energy_reward": 15,
+          "dean_alert_delta": 0,
+          "flags": {},
+          "result_text": "全员达成共识！你手握终极说服底牌【幸存涉险者联合证言与核验手册】(B3-05)，迎战第 8 夜！"
+        }
+      ]
+    },
+    {
+      "id": "EV_N8_ALL_SURVIVE_CLIMAX",
+      "title": "第 8 夜终极演出：绝境过载与全员接管",
+      "npc_ids": ["wang_siyu", "shen_qing", "li_chongming", "lin_zhiyuan", "zheng_kai", "zhou_ming", "zhang_guilan", "zhao_jianguo", "su_wan", "zhou_yu", "lin_ma", "shen_xiaoyu"],
+      "night_min": 8,
+      "night_max": 8,
+      "trigger_minute": 255,
+      "event_type": "climax",
+      "event_type_label": "终局高潮",
+      "description": "04:15 全院 16 路监控全面过载红警，防线倒计时 10 秒！就在绝望之际，四声破局依次响起：王思雨与沈清接管一二楼、李崇明与林致远封死 B2 并导流供电、郑凯/周明/张桂兰自动标记绞杀中高层、赵建国与院外亲友团内外合围！",
+      "min_affinity": 50,
+      "required_clues": ["A4-04", "B3-05"],
+      "refusal_outcome": "若非全员幸存或未戳穿阴谋，将降级为普通【伪人入侵】存活队友阶梯支援。",
+      "choices": [
+        {
+          "id": "command_dawn_defense",
+          "label": "接管总指挥频道，协同全员守住黎明前最后防线",
+          "affinity_changes": {"wang_siyu": 10, "shen_qing": 10, "zhao_jianguo": 10},
+          "unlock_clues": [],
+          "energy_reward": 50,
+          "dean_alert_delta": -50,
+          "flags": {"dawn_survived": true},
+          "result_text": "06:00 晨光穿透百叶窗，全院监控化作平稳绿光。黑夜很长，但守夜人从来不是一个人！（解锁【破晓生还】结局条件）"
+        }
+      ]
+    }
+  ]
+}

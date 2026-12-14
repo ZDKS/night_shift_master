@@ -1,9 +1,413 @@
 {
   "npcs": [
-	{"id": "zhang_guilan", "name": "张桂兰", "role": "夜班护士长", "promotable": true, "affinity": 50, "replaced": false, "alive": true},
-	{"id": "zhou_ming", "name": "周明", "role": "急诊科医生", "promotable": true, "affinity": 50, "replaced": false, "alive": true},
-	{"id": "zheng_kai", "name": "郑凯", "role": "安保巡逻队长", "promotable": true, "affinity": 50, "replaced": false, "alive": true},
-	{"id": "shen_xiaoyu", "name": "沈小宇", "role": "信息科技术员", "promotable": true, "affinity": 50, "replaced": false, "alive": true},
-	{"id": "chen_mo", "name": "陈默", "role": "前任夜班保安（暗线）", "promotable": false, "affinity": 40, "replaced": false, "alive": true}
+    {
+      "id": "li_chongming",
+      "name": "李崇明",
+      "age": 64,
+      "role": "荣誉院长",
+      "circle": "hospital_core",
+      "circle_label": "院内工作圈（核心）",
+      "tag": "院内 B2 确认源 ② / 终极主谋",
+      "personality": "温文尔雅但极度偏执的荣誉院长，为挽救植物人发妻秘密建立 B2 涅槃实验室。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 45,
+      "affinity": 45,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "接受深夜点心关心 (+5)",
+        "日常汇报严谨得体 (+5)",
+        "前期未频繁上报地下实验推高警戒 (+8)"
+      ],
+      "minus_triggers": [
+        "频繁上报地下实验异常 (-15)",
+        "言语冲撞或过早暴露调查意图 (-20)"
+      ],
+      "promotion_reward": "第 6~8 夜若好感 ≥ 25 且出示 A4-04 铁证，可成功劝说其悬崖勒马（lychee_turn = true），激活白名单密钥反向焊死 B2 重型隔离闸。",
+      "crisis_refusal_behavior": "【冷酷封锁】第 6~8 夜彻底关闭沟通渠道，认定主角是“妨碍救妻的疯子”，拒绝听取任何破执劝说（lychee_turn 锁死为 0），直接启动清理或孤注一掷。",
+      "night_8_support": "全员幸存破局 ②：激活荣誉院长最高白名单密钥，反向焊死 B2 所有重型隔离闸。",
+      "related_clues": ["A2-02", "A4-01", "A4-02", "A4-03", "A4-04", "A4-05", "B2-02", "B2-05", "B3-03", "B3-05"]
+    },
+    {
+      "id": "lin_zhiyuan",
+      "name": "林致远",
+      "age": 41,
+      "role": "神经内科副主任",
+      "circle": "hospital_core",
+      "circle_label": "院内工作圈（核心）",
+      "tag": "烟雾弹执行者 / 替罪羊",
+      "personality": "严谨疏离、傲慢自负的神经内科副主任，实为李崇明预设的前台执行与替罪防火墙。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 30,
+      "affinity": 30,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "精准高效完成夜间加急调度 (+8)",
+        "不打探私下动向 (+5)",
+        "狼狈求救时给予冷静回应 (+15)"
+      ],
+      "minus_triggers": [
+        "越权查询个人行程被察觉 (-12)",
+        "当面质疑审批合规性 (-15)"
+      ],
+      "promotion_reward": "第 6 夜实验室沦陷求救时配合撤离，提供 B2 反遭猎杀证言（B3-03）并在第 8 夜导流地下电力至监控室。",
+      "crisis_refusal_behavior": "【傲慢拒听】第 3~5 夜封死所有对话接口；第 6 夜实验室沦陷、伪人逼近时宁死维护精英体面也不信小保安的撤离路线，直接挂断内线并误入死角。",
+      "night_8_support": "全员幸存破局 ②：切断地下维生供电并导流给一楼监控室，解除电力危机。",
+      "related_clues": ["A1-01", "A1-05", "A2-02", "A2-05", "A3-01", "A3-02", "A3-03", "A3-04", "A3-05", "A4-01", "A4-05", "B3-03"]
+    },
+    {
+      "id": "shen_qing",
+      "name": "沈清",
+      "age": 30,
+      "role": "急诊/药房统筹医生",
+      "circle": "hospital_core",
+      "circle_label": "院内工作圈（核心）",
+      "tag": "院内中层信息枢纽",
+      "personality": "务实疲惫的急诊/药房统筹医生，掌握大量 A1/A2 异常出库线索，是随机替换高危目标。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 40,
+      "affinity": 40,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "及时帮核对急诊转运减少麻烦 (+8)",
+        "药品/病历异常时不盲目甩锅一线 (+10)"
+      ],
+      "minus_triggers": [
+        "误报急诊常规流程致其被问责 (-12)",
+        "无视疲惫强行索要机密 (-10)"
+      ],
+      "promotion_reward": "第 6~8 夜幸存开放药房/急诊应急权限并协助稳住秩序。",
+      "crisis_refusal_behavior": "【公事公办冷处理】认定主角是只会添乱的新手保安；伪人冒充医护靠近时直接挂断提醒：“别拿怪力乱神耽误我盘点。”",
+      "night_8_support": "自动锁闭药房与隔离缓冲区异常；全员幸存破局 ① 中手动落锁全部防爆门。",
+      "related_clues": ["A1-03", "A1-04", "A1-06", "A2-03", "A2-05", "A3-01", "A3-04", "B3-05"]
+    },
+    {
+      "id": "wang_siyu",
+      "name": "王思雨",
+      "age": 24,
+      "role": "急诊夜班护士",
+      "circle": "hospital_core",
+      "circle_label": "院内工作圈（核心）",
+      "tag": "同龄战友 / 恐怖谷冲击点",
+      "personality": "率真吐槽、重视友情的急诊夜班护士，常在传递窗送夜宵。第 4 夜触发双重存在/工牌底色危机。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 55,
+      "affinity": 55,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "传递窗接下夜宵分享与吐槽 (+8)",
+        "及时处理急诊醉汉/冲突护其周全 (+12)"
+      ],
+      "minus_triggers": [
+        "误报她订的外卖或工作失误 (-10)",
+        "对她的求助冷漠敷衍 (-15)"
+      ],
+      "promotion_reward": "保住真身可避免第 6~8 夜【蛊声幻影】高危突袭，并获得第 8 夜一楼急诊全自动托管支援。",
+      "crisis_refusal_behavior": "【失望寒心】不再来传递窗闲聊；第 4 夜触发“双重存在/工牌事件”时，真王思雨因不信任主角而拒绝配合核验或独自冲入危险走廊，救援窗口直接关闭。",
+      "night_8_support": "自动接管一楼急诊分诊台与走廊常规异常；全员幸存破局 ① 主力清理。",
+      "related_clues": ["A3-04", "B1-02", "B1-04", "B3-01", "B3-05"]
+    },
+    {
+      "id": "zhao_jianguo",
+      "name": "赵建国",
+      "age": 54,
+      "role": "白班保安",
+      "circle": "hospital_core",
+      "circle_label": "院内工作圈（核心）",
+      "tag": "日常秩序基准线",
+      "personality": "爱泡枸杞、奉行少管闲事的白班老保安，熟知物理电闸与纸质条例。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 50,
+      "affinity": 50,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "06:00 准时顺畅交接不留烂摊子 (+8)",
+        "顺着“按规矩拿钱”聊天 (+6)",
+        "尊重老保安经验 (+10)"
+      ],
+      "minus_triggers": [
+        "频繁拉其卷入是非或质疑交接习惯 (-12)",
+        "夜班频发严重失职连累白班 (-15)"
+      ],
+      "promotion_reward": "第 6~8 夜幸存用老经验提醒物理电闸与纸质条例，并提前带队守住大门。",
+      "crisis_refusal_behavior": "【彻底甩锅】交接班放下保温杯转身就走；后期发现异常前兆或深夜交接危机时无视暗号提醒：“少拿这套吓唬老头子，你自己玩吧。”",
+      "night_8_support": "配电房物理线路兜底，延长监控室备用电力续航，延迟 60Hz 雪花恶化，拦截后门物理敲击。",
+      "related_clues": ["A1-02", "A2-04", "B1-03", "B3-05"]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "age": 35,
+      "role": "前任夜班保安（暗线）",
+      "circle": "hospital_shadow",
+      "circle_label": "院内暗线",
+      "tag": "盲眼观测者 / 引路人",
+      "personality": "冷静克制的前任夜班保安，留下红笔批注纸质条例、NetSniffer_v1.4 与加密残卷。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 35,
+      "affinity": 35,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "严格按纸质红笔批注规避系统陷阱 (+10)",
+        "善用 NetSniffer_v1.4 留底而非鲁莽暴露 (+12)"
+      ],
+      "minus_triggers": [
+        "无视纸质条例轻信被篡改电子公告 (-15)"
+      ],
+      "promotion_reward": "解锁深层观测残卷、B3 汇总基准与二周目频谱滤镜权限。",
+      "crisis_refusal_behavior": "【日志加密锁死】后门程序判定当前继任者“鲁莽不可托付”，自动锁死深层观测残卷与二周目频谱滤镜权限。",
+      "night_8_support": "提供历史观测对照基准与红笔核验手册核心条目（B3-05）。",
+      "related_clues": ["A1-05", "A2-01", "A2-04", "A3-02", "A4-03", "B1-05", "B3-05"]
+    },
+    {
+      "id": "su_wan",
+      "name": "苏晚",
+      "age": 24,
+      "role": "女友/暧昧伴侣",
+      "circle": "outside_life",
+      "circle_label": "院外生活圈",
+      "tag": "高危【蛊声幻影】载体",
+      "personality": "敏感细腻、需要陪伴的女友/暧昧伴侣，真苏晚从不强迫违背安全底线且带有两人专属生活暗语。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 75,
+      "affinity": 75,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "忙里偷闲回复深夜碎念 (+6)",
+        "语气温和安抚对夜班担忧 (+8)",
+        "及时报平安 (+8)"
+      ],
+      "minus_triggers": [
+        "连续多夜已读不回 (-15)",
+        "用不耐烦/冷漠语气敷衍 (-18)"
+      ],
+      "promotion_reward": "维持专属生活暗语基准，可识破【蛊声幻影】模仿，并在第 8 夜安全接应点等候。",
+      "crisis_refusal_behavior": "【冷战失联】手机进入冷战状态不再分享日常细节，玩家失去判断真假苏晚的生活暗语基准；危机提醒锁好门窗时只回“用不着你管”便关机。",
+      "night_8_support": "全员幸存破局 ④：院外亲友团外围报平安与安全接应点支援。",
+      "related_clues": ["B1-01"]
+    },
+    {
+      "id": "zhou_yu",
+      "name": "周宇（发小）",
+      "age": 25,
+      "role": "阴谋论死党",
+      "circle": "outside_life",
+      "circle_label": "院外生活圈",
+      "tag": "院外 B2 确认源 ②",
+      "personality": "讲义气、爱凑热闹的阴谋论死党，第 4~5 夜来医院周边夜探并在夜归路上撞见伪人。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 70,
+      "affinity": 70,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "接住怪谈梗并认真提醒风险 (+8)",
+        "夜探涉险时冷静给出撤离路线 (+15)"
+      ],
+      "minus_triggers": [
+        "嘲笑他多管闲事 (-12)",
+        "遇险求助时见死不救或挂断 (-25)"
+      ],
+      "promotion_reward": "获救后交付 B2-04/B2-06 院外遇险铁证，第 8 夜外围接应。",
+      "crisis_refusal_behavior": "【赌气单干】觉得主角拿他当外人；第 4~5 夜夜归撞见伪人异象时拒绝听从躲避指令，头铁冲进盲区调查并迅速失联被替换。",
+      "night_8_support": "全员幸存破局 ④：与院外亲友团在安全接应点外围接应。",
+      "related_clues": ["B2-04", "B2-06", "B3-04", "B3-05"]
+    },
+    {
+      "id": "lin_ma",
+      "name": "林妈",
+      "age": 52,
+      "role": "主角母亲",
+      "circle": "outside_life",
+      "circle_label": "院外生活圈",
+      "tag": "高压心理蛊惑载体",
+      "personality": "操心唠叨、传统朴实的母亲，深夜常来电叮嘱吃饭作息。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 80,
+      "affinity": 80,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "深夜接听来电耐心应答吃饭作息 (+8)",
+        "用温情谎言安抚别担心工作 (+10)"
+      ],
+      "minus_triggers": [
+        "多次直接挂断来电 (-15)",
+        "语气烦躁吼她“别管我” (-20)"
+      ],
+      "promotion_reward": "熟知母亲作息规律与口头禅，能识破“妈就在楼下”的伪人来电蛊惑。",
+      "crisis_refusal_behavior": "【委屈沉默】不敢再深夜打电话打扰主角；全城信号串音或老旧小区出现异常敲门时，怕给儿子添麻烦而选择独自开门查看。",
+      "night_8_support": "全员幸存破局 ④：平安待在安全区并给主角报平安稳住精神防线。",
+      "related_clues": ["B1-01"]
+    },
+    {
+      "id": "gu_xia",
+      "name": "顾夏 / 陆燃",
+      "age": 24,
+      "role": "夜行同伴（代驾/跑腿）",
+      "circle": "outside_life",
+      "circle_label": "院外生活圈",
+      "tag": "城市街面移动视野",
+      "personality": "独立冷感、作息颠倒的夜行同伴，从夜间代驾/跑腿视角提供全城同步异象见闻。",
+      "promotable": false,
+      "promotion_threshold": 0,
+      "initial_affinity": 55,
+      "affinity": 55,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "深夜互相分享城市街面见闻 (+8)",
+        "提前提醒避开医院周边高危路段 (+12)"
+      ],
+      "minus_triggers": [
+        "反复打探私人行程却不共享信息 (-10)",
+        "对深夜求助置之不理 (-15)"
+      ],
+      "promotion_reward": "提供全城同步异象见闻（辅助 B3-04），减少第 8 夜院外虚假信号骚扰。",
+      "crisis_refusal_behavior": "【切断联络】秉持“成年人各自保命”原则拉黑深夜异常群聊；第 8 夜不再提供任何街面视野，也拒绝在安全接应点等候。",
+      "night_8_support": "院外动态提前报点，截断部分模仿亲友的虚假信号。",
+      "related_clues": ["B2-06", "B3-04"]
+    },
+    {
+      "id": "zhang_guilan",
+      "name": "张桂兰",
+      "age": 72,
+      "role": "304床 · 阿尔茨海默病老太太",
+      "circle": "promotable",
+      "circle_label": "可晋升非核心 NPC",
+      "tag": "院内 B2 确认源 ① / 直觉预警盟友",
+      "personality": "敏感多疑但心地善良的 304 床老太太，对伪人有极强的本能直觉排斥。",
+      "promotable": true,
+      "promotion_threshold": 70,
+      "initial_affinity": 40,
+      "affinity": 40,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "第 2 夜温和调度护士送回病房 (+18)",
+        "未对深夜走失误报惩罚 (+10)",
+        "第 4 夜（B2-01 涉险）及时锁门救下她 (+25)"
+      ],
+      "minus_triggers": [
+        "误报其为异常人员招致护理斥责 (-18)",
+        "第 2 夜放任其在走廊受惊 (-15)"
+      ],
+      "promotion_reward": "晋升为【直觉预警盟友】：提供院内伪人本能指认（B2-01/B2-05），后续附近出现伪人时终端提前 3 秒收到微弱红边与敲击预警。",
+      "crisis_refusal_behavior": "【极度惊恐抗拒】将主角与监控室广播声音当成“坏人/怪物”；第 4 夜走廊遇险时捂住耳朵反向逃进死胡同被替换。",
+      "night_8_support": "伪人靠近核心通道时提前 3 秒自动标红预警；全员幸存破局 ③ 协助盯防三四楼。",
+      "related_clues": ["B1-06", "B2-01", "B2-05", "B3-05"]
+    },
+    {
+      "id": "zhou_ming",
+      "name": "周明",
+      "age": 32,
+      "role": "急诊装醉 · 暗访调查员",
+      "circle": "promotable",
+      "circle_label": "可晋升非核心 NPC",
+      "tag": "院外 B2 确认源 ① / 外部暗访盟友",
+      "personality": "警惕性极高的暗访调查员，装醉潜伏急诊调查医院夜间失踪与异常人员。",
+      "promotable": true,
+      "promotion_threshold": 70,
+      "initial_affinity": 35,
+      "affinity": 35,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "第 3 夜替其打掩护避开安保盘查 (+20)",
+        "共享部分 A1/A2 线索换取互信 (+15)",
+        "第 5 夜（B2-03 涉险）助其摆脱尾随 (+25)"
+      ],
+      "minus_triggers": [
+        "误报“急诊醉汉闹事”导致其被安保架走 (-25)",
+        "试图套话却不给实质信息 (-10)"
+      ],
+      "promotion_reward": "晋升为【外部暗访盟友】：交付院内外交叉调查档案（B2-03/B2-06/B3-03），证明异常向全城扩散。",
+      "crisis_refusal_behavior": "【彻底不信任】认定主角是院方走狗；第 5 夜被异常目标围困时直接删除逃生路线短信：“休想骗我进你们的埋伏圈！”",
+      "night_8_support": "周期触发外围声光警报引走 1~2 处游荡伪人；全员幸存破局 ③ 绞杀后院与消防通道假货。",
+      "related_clues": ["A2-03", "B1-03", "B2-03", "B2-06", "B3-03", "B3-04", "B3-05"]
+    },
+    {
+      "id": "zheng_kai",
+      "name": "郑凯",
+      "age": 29,
+      "role": "检验科 · 技术员",
+      "circle": "promotable",
+      "circle_label": "可晋升非核心 NPC",
+      "tag": "技术检测盟友",
+      "personality": "谨小慎微、怕担责任的检验科技术员，掌握冷库账实与仪器频谱分析能力。",
+      "promotable": true,
+      "promotion_threshold": 70,
+      "initial_affinity": 40,
+      "affinity": 40,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "第 2~3 夜帮隐瞒账实查阅记录、不推高院方警戒 (+20)",
+        "第 4~5 夜提前锁闭检验科防火门保其安全 (+25)"
+      ],
+      "minus_triggers": [
+        "立即上报其经手的异常出库单导致其被上级约谈 (-25)"
+      ],
+      "promotion_reward": "晋升为【技术检测盟友】：解锁非人类体温/血液/60Hz 频谱对照参数（B3-02 核心拼图）。",
+      "crisis_refusal_behavior": "【明哲保身锁死终端】彻底切断与监控室的所有私下数据共享；危机来临时躲在储物柜发抖，拒绝按提示开启频谱监测或开门撤离。",
+      "night_8_support": "主控台并入 60Hz 频谱滤波器，自动筛除低级伪装并标叉假货。",
+      "related_clues": ["A1-03", "A1-04", "A1-06", "B1-05", "B1-06", "B3-02"]
+    },
+    {
+      "id": "shen_xiaoyu",
+      "name": "沈小宇",
+      "age": 23,
+      "role": "深夜外卖骑手",
+      "circle": "promotable",
+      "circle_label": "可晋升非核心 NPC",
+      "tag": "城市机动眼线",
+      "personality": "讲求效率、怕惹麻烦的年轻深夜外卖骑手，熟悉医院围墙外各街区动态。",
+      "promotable": true,
+      "promotion_threshold": 70,
+      "initial_affinity": 45,
+      "affinity": 45,
+      "promoted": false,
+      "replaced": false,
+      "alive": true,
+      "plus_triggers": [
+        "第 2 夜提醒绕行危险走廊并快速核验 (+18)",
+        "第 4~5 夜拉闸救其脱离后门伪人追击 (+25)"
+      ],
+      "minus_triggers": [
+        "多次无故拒收或长时间卡住传递窗耽误其接单超时 (-18)"
+      ],
+      "promotion_reward": "晋升为【城市机动眼线】：提供医院围墙外实时移动视野与同步时间戳（B3-04），传递紧急物理补给。",
+      "crisis_refusal_behavior": "【直接绕道拉黑】认为保安神经兮兮且故意刁难骑手；后续再也不靠近医院后门，警告短信被当成恶作剧直接忽略。",
+      "night_8_support": "围墙外圈实时报点、车灯晃退假冒熟人，减少手机端【蛊声幻影】骚扰。",
+      "related_clues": ["A1-02", "B3-04"]
+    }
   ]
 }

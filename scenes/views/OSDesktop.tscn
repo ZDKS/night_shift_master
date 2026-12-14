@@ -1,6 +1,136 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/views/OSDesktop.gd" id="1_osdesktop"]
+[ext_resource type="Texture2D" path="res://assets/cctv/cam_01.jpg" id="2_cam01"]
+[ext_resource type="Shader" path="res://assets/shaders/cctv_crt.gdshader" id="3_crt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cctv"]
+shader = ExtResource("3_crt")
+shader_parameter/scanline_intensity = 0.24
+shader_parameter/scanline_count = 240.0
+shader_parameter/noise_intensity = 0.08
+shader_parameter/interference_strength = 0.10
+shader_parameter/vignette_strength = 0.52
+shader_parameter/tint_color = Color(0.84, 0.96, 0.92, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cctv_frame"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.015, 0.025, 0.032, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.20, 0.54, 0.56, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osd_bar"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.015, 0.028, 0.036, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_desc_box"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.038, 0.060, 0.078, 0.92)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.64, 0.68, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_archive"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.20, 0.16, 0.06, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.72, 0.24, 0.92)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_lockdown"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.28, 0.08, 0.09, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94, 0.32, 0.34, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_report"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.22, 0.28, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.82, 0.94, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sniffer_panel"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.015, 0.035, 0.022, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18, 0.64, 0.34, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sniffer_btn"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.04, 0.20, 0.10, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.90, 0.50, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="OSDesktop" type="Control"]
 layout_mode = 3
@@ -16,157 +146,276 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 16
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
 
 [node name="OSTabs" type="TabContainer" parent="Margin"]
 layout_mode = 2
+current_tab = 0
 
 [node name="监控终端 (CCTV)" type="HBoxContainer" parent="Margin/OSTabs"]
 layout_mode = 2
 theme_override_constants/separation = 16
+metadata/_tab_index = 0
 
-[node name="AnomalyList" type="ItemList" parent="Margin/OSTabs/监控终端 (CCTV)"]
-custom_minimum_size = Vector2(420, 0)
+[node name="LeftQueueBox" type="VBoxContainer" parent="Margin/OSTabs/监控终端 (CCTV)"]
+custom_minimum_size = Vector2(430, 0)
 layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="QueueHeader" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/LeftQueueBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.90, 0.84, 1)
+theme_override_font_sizes/font_size = 16
+text = "▣  实时异常监控告警队列"
+
+[node name="AnomalyList" type="ItemList" parent="Margin/OSTabs/监控终端 (CCTV)/LeftQueueBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
 
 [node name="DetailBox" type="VBoxContainer" parent="Margin/OSTabs/监控终端 (CCTV)"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="CameraTitle" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.94, 0.99, 0.99, 1)
+theme_override_font_sizes/font_size = 22
 text = "请选择左侧监控异常条目"
 
-[node name="CameraFeedPlaceholder" type="ColorRect" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
-custom_minimum_size = Vector2(0, 360)
+[node name="CameraFeedFrame" type="PanelContainer" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
 layout_mode = 2
-color = Color(0.06, 0.09, 0.1, 1)
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cctv_frame")
 
-[node name="FeedText" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedPlaceholder"]
+[node name="CameraFeedPlaceholder" type="Control" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedFrame"]
+clip_contents = true
+layout_mode = 2
+
+[node name="CameraFeedTexture" type="TextureRect" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedFrame/CameraFeedPlaceholder"]
+material = SubResource("ShaderMaterial_cctv")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-text = "[ LIVE CCTV FEED - 画面渲染占位 / 感官幻觉激活时角落可能闪现黑影 ]"
-horizontal_alignment = 1
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cam01")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PhantomShadow" type="ColorRect" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedFrame/CameraFeedPlaceholder"]
+visible = false
+offset_left = 60.0
+offset_top = 60.0
+offset_right = 118.0
+offset_bottom = 195.0
+color = Color(0.01, 0.01, 0.02, 0.84)
+
+[node name="OSDTopBar" type="PanelContainer" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedFrame/CameraFeedPlaceholder"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_osd_bar")
+
+[node name="OSDRow" type="HBoxContainer" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedFrame/CameraFeedPlaceholder/OSDTopBar"]
+layout_mode = 2
+
+[node name="OSDCamLabel" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedFrame/CameraFeedPlaceholder/OSDTopBar/OSDRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.34, 0.34, 1)
+theme_override_font_sizes/font_size = 14
+text = "● REC  |  CAM-01 住院部三楼走廊"
+
+[node name="OSDTimeLabel" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedFrame/CameraFeedPlaceholder/OSDTopBar/OSDRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 0.86, 0.95)
+theme_override_font_sizes/font_size = 14
+text = "LIVE  00:00  |  SIGNAL: STABLE"
+
+[node name="FeedText" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedFrame/CameraFeedPlaceholder"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.92, 0.88, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "  [ 监控链路正常 · 正在轮巡医院各楼层摄像头 ]"
 vertical_alignment = 1
 
-[node name="PhantomShadow" type="ColorRect" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/CameraFeedPlaceholder"]
-visible = false
-offset_left = 40.0
-offset_top = 40.0
-offset_right = 92.0
-offset_bottom = 140.0
-color = Color(0.02, 0.02, 0.03, 0.88)
-
-[node name="DescriptionLabel" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
+[node name="DescCard" type="PanelContainer" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
 layout_mode = 2
-autowrap_mode = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_desc_box")
+
+[node name="DescriptionLabel" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/DescCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = ""
+autowrap_mode = 3
 
 [node name="ActionRow" type="HBoxContainer" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="BtnIgnore" type="Button" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/ActionRow"]
-custom_minimum_size = Vector2(150, 44)
+custom_minimum_size = Vector2(160, 46)
 layout_mode = 2
-text = "放行 / 忽略"
+size_flags_horizontal = 3
+text = "✓  放行 / 忽略"
 
 [node name="BtnArchive" type="Button" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/ActionRow"]
-custom_minimum_size = Vector2(160, 44)
+custom_minimum_size = Vector2(180, 46)
 layout_mode = 2
-text = "留底归档(不上报)"
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_archive")
+text = "📁  留底归档(不上报)"
 
 [node name="BtnLockdown" type="Button" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/ActionRow"]
-custom_minimum_size = Vector2(160, 44)
+custom_minimum_size = Vector2(180, 46)
 layout_mode = 2
-text = "锁死防火门警戒"
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_lockdown")
+text = "🔒  锁死防火门警戒"
 
 [node name="BtnReport" type="Button" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/ActionRow"]
-custom_minimum_size = Vector2(150, 44)
+custom_minimum_size = Vector2(160, 46)
 layout_mode = 2
-text = "正式上报院方"
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_report")
+text = "📡  正式上报院方"
 
-[node name="LogLabel" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
+[node name="LogPanel" type="PanelContainer" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.85, 0.72, 1)
+
+[node name="LogLabel" type="Label" parent="Margin/OSTabs/监控终端 (CCTV)/DetailBox/LogPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.90, 0.74, 1)
+theme_override_font_sizes/font_size = 15
 text = "系统就绪（普通调查操作不消耗精力）。"
 
 [node name="HIS 电子病历库" type="VBoxContainer" parent="Margin/OSTabs"]
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
+metadata/_tab_index = 1
+
+[node name="HISBanner" type="Label" parent="Margin/OSTabs/HIS 电子病历库"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.86, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "🏥  市立中心医院 HIS-v3.2 电子病历与排班交叉核验终端"
 
 [node name="SearchRow" type="HBoxContainer" parent="Margin/OSTabs/HIS 电子病历库"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="SearchInput" type="LineEdit" parent="Margin/OSTabs/HIS 电子病历库/SearchRow"]
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "输入床号或姓名（例如：302 / 304）查询病史与用药记录..."
 
 [node name="SearchButton" type="Button" parent="Margin/OSTabs/HIS 电子病历库/SearchRow"]
-custom_minimum_size = Vector2(140, 0)
+custom_minimum_size = Vector2(140, 44)
 layout_mode = 2
-text = "检索病历"
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_report")
+text = "🔍  检索病历"
 
 [node name="BtnRecheck" type="Button" parent="Margin/OSTabs/HIS 电子病历库/SearchRow"]
-custom_minimum_size = Vector2(230, 0)
+custom_minimum_size = Vector2(250, 44)
 layout_mode = 2
-text = "定睛二次核验(破除认知错觉)"
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_archive")
+text = "👁  定睛二次核验(破除认知错觉)"
 
 [node name="HISResult" type="RichTextLabel" parent="Margin/OSTabs/HIS 电子病历库"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 17
 bbcode_enabled = true
-text = "HIS 电子病历库已连接。恍惚/濒临极限时屏幕文本可能出现瞬时认知错觉，可点击【定睛二次核验】或切至[3]物理桌面破除。"
+text = "HIS 电子病历库已连接。恍惚/濒临极限时屏幕文本可能出现瞬时认知错觉，可点击【定睛二次核验】或切至 [3] 物理桌面核对。"
 
 [node name="院内内网与门禁中控" type="VBoxContainer" parent="Margin/OSTabs"]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 16
+metadata/_tab_index = 2
+
+[node name="AccessHeader" type="Label" parent="Margin/OSTabs/院内内网与门禁中控"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.80, 0.40, 1)
+theme_override_font_sizes/font_size = 20
+text = "⚡  院内门禁与应急配电中控台"
 
 [node name="InfoLabel" type="Label" parent="Margin/OSTabs/院内内网与门禁中控"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.84, 0.86, 0.92)
 text = "远程锁死防火门与强光照明会增加实时电力负载，请勿超过本夜电力上限。"
 
-[node name="BtnToggleFireDoor" type="CheckButton" parent="Margin/OSTabs/院内内网与门禁中控"]
+[node name="ControlCard1" type="PanelContainer" parent="Margin/OSTabs/院内内网与门禁中控"]
 layout_mode = 2
-text = "锁死 B1/一楼 防火门（+25 电力负载）"
 
-[node name="BtnToggleCorridorLight" type="CheckButton" parent="Margin/OSTabs/院内内网与门禁中控"]
+[node name="BtnToggleFireDoor" type="CheckButton" parent="Margin/OSTabs/院内内网与门禁中控/ControlCard1"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-text = "开启急诊通道应急强光（+15 电力负载）"
+theme_override_font_sizes/font_size = 17
+text = "🔒  锁死 B1/一楼 防火门（+25 电力负载）"
 
-[node name="AccessLog" type="Label" parent="Margin/OSTabs/院内内网与门禁中控"]
+[node name="ControlCard2" type="PanelContainer" parent="Margin/OSTabs/院内内网与门禁中控"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.78, 0.45, 1)
+
+[node name="BtnToggleCorridorLight" type="CheckButton" parent="Margin/OSTabs/院内内网与门禁中控/ControlCard2"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "💡  开启急诊通道应急强光（+15 电力负载）"
+
+[node name="AccessLogPanel" type="PanelContainer" parent="Margin/OSTabs/院内内网与门禁中控"]
+layout_mode = 2
+
+[node name="AccessLog" type="Label" parent="Margin/OSTabs/院内内网与门禁中控/AccessLogPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 16
 text = "门禁中控状态：正常。"
 
 [node name="NetSniffer_v1.4" type="VBoxContainer" parent="Margin/OSTabs"]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
+metadata/_tab_index = 3
 
 [node name="SnifferHeader" type="Label" parent="Margin/OSTabs/NetSniffer_v1.4"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.35, 0.9, 0.55, 1)
-text = "NetSniffer_v1.4 — 前任保安（陈默）遗留越权嗅探工具"
+theme_override_colors/font_color = Color(0.32, 0.94, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = ">_  NetSniffer_v1.4 — 前任保安（陈默）遗留越权嗅探工具"
 
 [node name="BtnSniff" type="Button" parent="Margin/OSTabs/NetSniffer_v1.4"]
-custom_minimum_size = Vector2(260, 44)
+custom_minimum_size = Vector2(280, 46)
 layout_mode = 2
 size_flags_horizontal = 0
-text = "扫描加密邮件与被删录像"
+theme_override_colors/font_color = Color(0.45, 0.98, 0.64, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_sniffer_btn")
+text = "▶  扫描加密邮件与被删录像"
 
 [node name="SnifferOutput" type="RichTextLabel" parent="Margin/OSTabs/NetSniffer_v1.4"]
 layout_mode = 2
 size_flags_vertical = 3
-text = "> 等待嗅探指令...\n> 提示：二周目将解锁深层日志与频谱异常滤镜。"
+theme_override_colors/default_color = Color(0.36, 0.92, 0.56, 0.95)
+theme_override_font_sizes/normal_font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_sniffer_panel")
+text = "> 等待嗅探指令...
+> 提示：二周目将解锁深层日志与频谱异常滤镜。"

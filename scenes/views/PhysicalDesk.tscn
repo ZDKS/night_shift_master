@@ -1,6 +1,107 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/views/PhysicalDesk.gd" id="1_desk"]
+[ext_resource type="Texture2D" path="res://assets/ui/bg_physical_desk.jpg" id="2_desk_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_paper_card"]
+content_margin_left = 26.0
+content_margin_top = 22.0
+content_margin_right = 26.0
+content_margin_bottom = 22.0
+bg_color = Color(0.93, 0.89, 0.78, 0.94)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.55, 0.42, 0.28, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_paper_text"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.96, 0.93, 0.84, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.64, 0.48, 0.75)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tools_card"]
+content_margin_left = 22.0
+content_margin_top = 20.0
+content_margin_right = 22.0
+content_margin_bottom = 20.0
+bg_color = Color(0.055, 0.068, 0.082, 0.88)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.54, 0.34, 0.85)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_phone"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.32, 0.10, 0.10, 0.92)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.88, 0.32, 0.32, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_breaker"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.24, 0.20, 0.08, 0.92)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.90, 0.72, 0.24, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_smartphone"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.20, 0.28, 0.92)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.78, 0.96, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="PhysicalDesk" type="Control"]
 layout_mode = 3
@@ -11,65 +112,131 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_desk")
 
+[node name="DeskBackground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_desk_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="WarmDarkTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.02, 0.42)
+
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_left = 36
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 36
-theme_override_constants/margin_bottom = 24
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 28
 
 [node name="Grid" type="HBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 28
 
-[node name="ManualPanel" type="VBoxContainer" parent="Margin/Grid"]
+[node name="ManualCard" type="PanelContainer" parent="Margin/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_paper_card")
+
+[node name="ManualPanel" type="VBoxContainer" parent="Margin/Grid/ManualCard"]
+layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="ManualTitle" type="Label" parent="Margin/Grid/ManualPanel"]
+[node name="ManualHeader" type="HBoxContainer" parent="Margin/Grid/ManualCard/ManualPanel"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+
+[node name="ManualTitle" type="Label" parent="Margin/Grid/ManualCard/ManualPanel/ManualHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.18, 0.14, 0.10, 1)
+theme_override_font_sizes/font_size = 24
 text = "《纸质版夜班值守条例》（含前任红笔批注）"
 
-[node name="ManualText" type="RichTextLabel" parent="Margin/Grid/ManualPanel"]
+[node name="StampLabel" type="Label" parent="Margin/Grid/ManualCard/ManualPanel/ManualHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.16, 0.16, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "[ 绝对真实锚点 ]"
+
+[node name="Divider" type="HSeparator" parent="Margin/Grid/ManualCard/ManualPanel"]
+layout_mode = 2
+
+[node name="ManualText" type="RichTextLabel" parent="Margin/Grid/ManualCard/ManualPanel"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.16, 0.13, 0.10, 1)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_paper_text")
 bbcode_enabled = true
 text = "1. 夜班时间为 00:00 至 06:00，所有电子异常须与 HIS 病历及排班表交叉核对。
-2. [color=#e53e3e]【红笔批注】电子系统被篡改时，一切以本纸质条例为最终基准。[/color]
-3. 发现普通异常请及时上报；[color=#e53e3e]【红笔批注】B2 地下室相关异常千万别盲目上报给院长，先留底！[/color]
+
+2. [color=#b91c1c][b]【红笔批注】电子系统被篡改时，一切以本纸质条例为最终基准。[/b][/color]
+
+3. 发现普通异常请及时上报；[color=#b91c1c][b]【红笔批注】B2 地下室相关异常千万别盲目上报给院长，先留底！[/b][/color]
+
 4. 遇到工牌底色异常或同一身影重复巡逻，切勿直接开门。"
 
-[node name="ToolsPanel" type="VBoxContainer" parent="Margin/Grid"]
-custom_minimum_size = Vector2(460, 0)
+[node name="ToolsCard" type="PanelContainer" parent="Margin/Grid"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tools_card")
+
+[node name="ToolsPanel" type="VBoxContainer" parent="Margin/Grid/ToolsCard"]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="ToolsTitle" type="Label" parent="Margin/Grid/ToolsPanel"]
+[node name="ToolsTitle" type="Label" parent="Margin/Grid/ToolsCard/ToolsPanel"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.86, 0.68, 1)
 theme_override_font_sizes/font_size = 22
 text = "保安室物理桌面物品"
 
-[node name="BtnPhone" type="Button" parent="Margin/Grid/ToolsPanel"]
-custom_minimum_size = Vector2(0, 48)
+[node name="ToolsHint" type="Label" parent="Margin/Grid/ToolsCard/ToolsPanel"]
 layout_mode = 2
-text = "拿起红色内线座机"
+theme_override_colors/font_color = Color(0.72, 0.78, 0.80, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "物理交互永不受认知幻觉干扰，可用于校验真实电力与恢复精神。"
+autowrap_mode = 3
 
-[node name="BtnBreaker" type="Button" parent="Margin/Grid/ToolsPanel"]
-custom_minimum_size = Vector2(0, 48)
+[node name="BtnPhone" type="Button" parent="Margin/Grid/ToolsCard/ToolsPanel"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-text = "检查物理电闸盒"
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_phone")
+text = "☎  拿起红色内线座机"
 
-[node name="BtnSmartphone" type="Button" parent="Margin/Grid/ToolsPanel"]
-custom_minimum_size = Vector2(0, 48)
+[node name="BtnBreaker" type="Button" parent="Margin/Grid/ToolsCard/ToolsPanel"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-text = "查看个人智能手机（院外亲友消息）"
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_breaker")
+text = "⚡  检查物理电闸盒"
 
-[node name="DeskFeedback" type="RichTextLabel" parent="Margin/Grid/ToolsPanel"]
+[node name="BtnSmartphone" type="Button" parent="Margin/Grid/ToolsCard/ToolsPanel"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_smartphone")
+text = "📱  查看个人智能手机（院外亲友消息）"
+
+[node name="DeskFeedback" type="RichTextLabel" parent="Margin/Grid/ToolsCard/ToolsPanel"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
 text = "桌面物品就绪。点击上方物品进行交互。"

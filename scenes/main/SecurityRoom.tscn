@@ -1,9 +1,74 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/SecurityRoom.gd" id="1_secroom"]
-[ext_resource type="PackedScene" path="res://scenes/views/OSDesktop.tscn" id="2_os"]
-[ext_resource type="PackedScene" path="res://scenes/views/PassThroughWindow.tscn" id="3_win"]
-[ext_resource type="PackedScene" path="res://scenes/views/PhysicalDesk.tscn" id="4_desk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_top_hud"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.028, 0.045, 0.062, 0.98)
+border_width_bottom = 2
+border_color = Color(0.18, 0.46, 0.50, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clock_badge"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.02, 0.08, 0.10, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.76, 0.72, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay_card"]
+content_margin_left = 36.0
+content_margin_top = 32.0
+content_margin_right = 36.0
+content_margin_bottom = 32.0
+bg_color = Color(0.038, 0.060, 0.078, 0.96)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.30, 0.84, 0.78, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.7)
+shadow_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_win_notif"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.122, 0.133, 0.149, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.31, 0.36, 1.0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_notif_icon"]
+bg_color = Color(0.03, 0.76, 0.38, 1.0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="SecurityRoom" type="Control"]
 layout_mode = 3
@@ -19,18 +84,23 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.03, 0.04, 0.05, 1)
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.04, 1)
 
 [node name="MainLayout" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="TopHUD" type="PanelContainer" parent="MainLayout"]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_top_hud")
 
 [node name="HUDVBox" type="VBoxContainer" parent="MainLayout/TopHUD"]
 layout_mode = 2
@@ -38,86 +108,151 @@ theme_override_constants/separation = 4
 
 [node name="HUDRow" type="HBoxContainer" parent="MainLayout/TopHUD/HUDVBox"]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 12
 
 [node name="NightLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.92, 0.97, 0.98, 1)
+theme_override_font_sizes/font_size = 16
 text = "第 1 夜 | 第一阶段：熟悉与基准"
 
-[node name="ClockLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+[node name="ClockBadge" type="PanelContainer" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.31, 0.82, 0.77, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_styles/panel = SubResource("StyleBoxFlat_clock_badge")
+
+[node name="ClockLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow/ClockBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 18
 text = "00:00 / 06:00"
 
 [node name="FatigueLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.85, 0.45, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 text = "【清醒】精神尚可"
+
+[node name="EnergyBar" type="ProgressBar" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+custom_minimum_size = Vector2(105, 16)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 100.0
+show_percentage = false
 
 [node name="ResourceLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.84, 0.92, 0.94, 1)
+theme_override_font_sizes/font_size = 15
 text = "电力: 20/100 | 误报: 0/3 | 警戒度: 0% | 防线: 100%"
 horizontal_alignment = 2
 
+[node name="PowerBar" type="ProgressBar" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+custom_minimum_size = Vector2(90, 16)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 20.0
+show_percentage = false
+
+[node name="BtnAdvanceTime" type="Button" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+custom_minimum_size = Vector2(110, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "⏩ +30m"
+
+[node name="BtnTestNight8" type="Button" parent="MainLayout/TopHUD/HUDVBox/HUDRow"]
+custom_minimum_size = Vector2(108, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "[测试第8夜]"
+
 [node name="WeightsLabel" type="Label" parent="MainLayout/TopHUD/HUDVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.8, 0.95, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.58, 0.78, 0.88, 0.92)
+theme_override_font_sizes/font_size = 13
 text = "三元实时权重 -> 系统干扰: 0% | 感官恐怖幻觉: 0% | 认知判断幻觉: 0%"
 
 [node name="ViewContainer" type="Control" parent="MainLayout"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="OSDesktop" parent="MainLayout/ViewContainer" instance=ExtResource("2_os")]
-layout_mode = 1
-
-[node name="PassThroughWindow" parent="MainLayout/ViewContainer" instance=ExtResource("3_win")]
+[node name="WinNotifPopup" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -376.0
+offset_top = -156.0
+offset_right = -14.0
+offset_bottom = -54.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_win_notif")
 
-[node name="PhysicalDesk" parent="MainLayout/ViewContainer" instance=ExtResource("4_desk")]
-visible = false
-layout_mode = 1
+[node name="NotifHBox" type="HBoxContainer" parent="WinNotifPopup"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
 
-[node name="BottomViewBar" type="PanelContainer" parent="MainLayout"]
-custom_minimum_size = Vector2(0, 56)
+[node name="AppIcon" type="PanelContainer" parent="WinNotifPopup/NotifHBox"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_notif_icon")
+
+[node name="Glyph" type="Label" parent="WinNotifPopup/NotifHBox/AppIcon"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "💬"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextVBox" type="VBoxContainer" parent="WinNotifPopup/NotifHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="HeaderRow" type="HBoxContainer" parent="WinNotifPopup/NotifHBox/TextVBox"]
 layout_mode = 2
 
-[node name="NavRow" type="HBoxContainer" parent="MainLayout/BottomViewBar"]
+[node name="AppName" type="Label" parent="WinNotifPopup/NotifHBox/TextVBox/HeaderRow"]
 layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 16
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.72, 0.76, 1)
+theme_override_font_sizes/font_size = 12
+text = "微信 · 新消息通知"
 
-[node name="BtnDesktop" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
-custom_minimum_size = Vector2(230, 40)
+[node name="BtnCloseNotif" type="Button" parent="WinNotifPopup/NotifHBox/TextVBox/HeaderRow"]
+custom_minimum_size = Vector2(24, 22)
 layout_mode = 2
-text = "[1] 主视角：监控与安防 OS"
+theme_override_font_sizes/font_size = 11
+text = "✕"
 
-[node name="BtnWindow" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
-custom_minimum_size = Vector2(230, 40)
+[node name="NotifTitle" type="Label" parent="WinNotifPopup/NotifHBox/TextVBox"]
 layout_mode = 2
-text = "[2] 上/右视角：物理传递窗"
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.99, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "收到一条新微信消息"
+clip_text = true
 
-[node name="BtnDesk" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
-custom_minimum_size = Vector2(250, 40)
+[node name="NotifBody" type="Label" parent="WinNotifPopup/NotifHBox/TextVBox"]
 layout_mode = 2
-text = "[3] 下视角：物理桌面(绝对真实)"
-
-[node name="BtnAdvanceTime" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
-custom_minimum_size = Vector2(160, 40)
-layout_mode = 2
-text = "快进 30 分钟"
-
-[node name="BtnTestNight8" type="Button" parent="MainLayout/BottomViewBar/NavRow"]
-custom_minimum_size = Vector2(190, 40)
-layout_mode = 2
-text = "[测试:直达第8夜保底]"
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.74, 0.78, 0.82, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "点击此通知立即打开微信查看并回复"
+clip_text = true
 
 [node name="OverlayPanel" type="ColorRect" parent="."]
 visible = false
@@ -125,33 +260,46 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.82)
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.015, 0.02, 0.84)
 
 [node name="Center" type="CenterContainer" parent="OverlayPanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Box" type="VBoxContainer" parent="OverlayPanel/Center"]
-custom_minimum_size = Vector2(540, 0)
+[node name="Card" type="PanelContainer" parent="OverlayPanel/Center"]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_card")
 
-[node name="OverlayTitle" type="Label" parent="OverlayPanel/Center/Box"]
+[node name="Box" type="VBoxContainer" parent="OverlayPanel/Center/Card"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_override_constants/separation = 18
+
+[node name="OverlayTitle" type="Label" parent="OverlayPanel/Center/Card/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.92, 0.86, 1)
+theme_override_font_sizes/font_size = 34
 text = "夜班结束"
 horizontal_alignment = 1
 
-[node name="OverlayDetail" type="Label" parent="OverlayPanel/Center/Box"]
+[node name="Divider" type="HSeparator" parent="OverlayPanel/Center/Card/Box"]
+layout_mode = 2
+
+[node name="OverlayDetail" type="Label" parent="OverlayPanel/Center/Card/Box"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = ""
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="OverlayActionButton" type="Button" parent="OverlayPanel/Center/Box"]
-custom_minimum_size = Vector2(0, 48)
+[node name="OverlayActionButton" type="Button" parent="OverlayPanel/Center/Card/Box"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme_override_font_sizes/font_size = 19
 text = "继续"

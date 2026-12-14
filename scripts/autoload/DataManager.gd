@@ -5,6 +5,7 @@ var nights: Array = []
 var anomalies: Array = []
 var clues: Array = []
 var npcs: Array = []
+var character_events: Array = []
 
 func _ready() -> void:
 	reload_all()
@@ -14,6 +15,52 @@ func reload_all() -> void:
 	anomalies = _load_json_array("res://data/anomalies.json", "anomalies")
 	clues = _load_json_array("res://data/clues.json", "clues")
 	npcs = _load_json_array("res://data/npcs.json", "npcs")
+	character_events = _load_json_array("res://data/character_events.json", "character_events")
+
+func get_clue(clue_id: String) -> Dictionary:
+	for item in clues:
+		if str(item.get("id", "")) == clue_id:
+			return item
+	return {}
+
+func get_npc(npc_id: String) -> Dictionary:
+	for item in npcs:
+		if str(item.get("id", "")) == npc_id:
+			return item
+	return {}
+
+func get_character_event(event_id: String) -> Dictionary:
+	for item in character_events:
+		if str(item.get("id", "")) == event_id:
+			return item
+	return {}
+
+func get_events_for_night(night_num: int) -> Array:
+	var result: Array = []
+	for ev in character_events:
+		var n_min := int(ev.get("night_min", 1))
+		var n_max := int(ev.get("night_max", 8))
+		if night_num >= n_min and night_num <= n_max:
+			result.append(ev)
+	return result
+
+func save_clues() -> bool:
+	var ok := _save_json_dict("res://data/clues.json", {"clues": clues})
+	if ok:
+		EventBus.database_updated.emit("clues")
+	return ok
+
+func save_npcs() -> bool:
+	var ok := _save_json_dict("res://data/npcs.json", {"npcs": npcs})
+	if ok:
+		EventBus.database_updated.emit("npcs")
+	return ok
+
+func save_character_events() -> bool:
+	var ok := _save_json_dict("res://data/character_events.json", {"character_events": character_events})
+	if ok:
+		EventBus.database_updated.emit("character_events")
+	return ok
 
 func get_night_config(night_num: int) -> Dictionary:
 	for item in nights:
@@ -40,3 +87,12 @@ func _load_json_array(path: String, key: String) -> Array:
 	if typeof(parsed) == TYPE_DICTIONARY and parsed.has(key) and typeof(parsed[key]) == TYPE_ARRAY:
 		return parsed[key]
 	return []
+
+func _save_json_dict(path: String, payload: Dictionary) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_warning("DataManager: failed to open %s for writing" % path)
+		return false
+	file.store_string(JSON.stringify(payload, "  "))
+	file.close()
+	return true

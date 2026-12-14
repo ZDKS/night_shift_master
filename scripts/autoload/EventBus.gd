@@ -15,5 +15,8 @@ signal story_event_triggered(event_data: Dictionary)
 
 signal clue_unlocked(clue_id: String)
 signal npc_affinity_changed(npc_id: String, new_affinity: int)
+signal npc_state_changed(npc_id: String)
+signal character_event_resolved(event_id: String, choice_id: String, result_text: String)
+signal database_updated(section: String)
 signal night_completed(night_number: int)
 signal game_over_triggered(reason_code: String, title: String, detail: String)

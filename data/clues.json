@@ -1,11 +1,647 @@
 {
   "clues": [
-	{"id": "A1", "track": "lab", "title": "早期异常转运单", "unlocked": false, "stage": 1},
-	{"id": "A2", "track": "lab", "title": "B2 电力峰值记录", "unlocked": false, "stage": 1},
-	{"id": "A3", "track": "lab", "title": "林致远署名审批单（双重交叉认证）", "unlocked": false, "stage": 2},
-	{"id": "A4", "track": "lab", "title": "院长背景三重比对暗线", "unlocked": false, "stage": 2},
-	{"id": "B1", "track": "mimic", "title": "伪人基础识别特征", "unlocked": false, "stage": 1},
-	{"id": "B2", "track": "mimic", "title": "四大确认源涉险核验记录", "unlocked": false, "stage": 2},
-	{"id": "B3", "track": "mimic", "title": "说服队友的核心铁证", "unlocked": false, "stage": 2}
+    {
+      "id": "A1-01",
+      "tier": "A1",
+      "track": "lab",
+      "title": "电梯信号消失",
+      "summary": "林致远凌晨进入电梯后，监控信号中断或并未从对应楼层走出。",
+      "stage": 1,
+      "nights": [1, 2],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "核对凌晨电梯轿厢监控与各楼层大厅出口画面，确认目标未在常规楼层出现。"
+      ],
+      "related_npcs": ["lin_zhiyuan"],
+      "related_events": ["EV_N3_LIN_SIGNATURE_CHAIN"],
+      "unlocked": false
+    },
+    {
+      "id": "A1-02",
+      "tier": "A1",
+      "track": "lab",
+      "title": "异常运货车辆",
+      "summary": "深夜后勤通道出现无常规院内登记的特种/冷链运输车辆。",
+      "stage": 1,
+      "nights": [1, 2],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "比对后门监控拍到的冷链车牌与当晚后勤入库登记表，发现无任何预约记录。"
+      ],
+      "related_npcs": ["zhao_jianguo", "shen_xiaoyu"],
+      "related_events": ["EV_N1_DEAN_SNACK"],
+      "unlocked": false
+    },
+    {
+      "id": "A1-03",
+      "tier": "A1",
+      "track": "lab",
+      "title": "异常货单明细",
+      "summary": "货运单据出现编号模糊、单位缺失或标注“非临床耗材/标本”的条目。",
+      "stage": 1,
+      "nights": [1, 2],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "留底扫描后勤转运单，发现多条非临床规格的特殊耗材条目。"
+      ],
+      "related_npcs": ["shen_qing", "zheng_kai"],
+      "related_events": ["EV_N2_ZHENG_AUDIT"],
+      "unlocked": false
+    },
+    {
+      "id": "A1-04",
+      "tier": "A1",
+      "track": "lab",
+      "title": "夜间非标物资流转",
+      "summary": "药房或供应室在非交接时段出现高浓度镇静剂、营养液及特殊试剂出库记录。",
+      "stage": 1,
+      "nights": [1, 2],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "核查夜间药房出库日志，发现超剂量镇静剂与营养液在非交接时段被批量领走。"
+      ],
+      "related_npcs": ["shen_qing", "zheng_kai"],
+      "related_events": ["EV_N2_ZHENG_AUDIT"],
+      "unlocked": false
+    },
+    {
+      "id": "A1-05",
+      "tier": "A1",
+      "track": "lab",
+      "title": "货运电梯独立调度",
+      "summary": "货梯在无常规转运任务时频繁往返底层，门禁日志存在延迟或跳段。",
+      "stage": 1,
+      "nights": [1, 2],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "调阅门禁与货梯运行记录，发现存在未标明楼层的底层停留跳段。"
+      ],
+      "related_npcs": ["chen_mo", "lin_zhiyuan"],
+      "related_events": ["EV_N1_CHENMO_NOTES"],
+      "unlocked": false
+    },
+    {
+      "id": "A1-06",
+      "tier": "A1",
+      "track": "lab",
+      "title": "冷库/太平间账实偏差",
+      "summary": "局部低温区出入登记与实际开门及能耗波动时间不符。",
+      "stage": 1,
+      "nights": [2],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "对照低温区门磁告警时间与值班登记簿，确认存在未登记的深夜开启记录。"
+      ],
+      "related_npcs": ["zheng_kai", "shen_qing"],
+      "related_events": ["EV_N2_ZHENG_AUDIT"],
+      "unlocked": false
+    },
+    {
+      "id": "A2-01",
+      "tier": "A2",
+      "track": "lab",
+      "title": "B2 层权限与结构痕迹",
+      "summary": "内网设备列表与管线/维保残留记录暴露出“B2”独立区域及特殊门禁等级。",
+      "stage": 1,
+      "nights": [2, 3],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "通过 NetSniffer_v1.4 扫描内网设备树，发现被隐藏的 B2 独立子网与高密门禁节点。"
+      ],
+      "related_npcs": ["chen_mo"],
+      "related_events": ["EV_N3_LIN_SIGNATURE_CHAIN"],
+      "unlocked": false
+    },
+    {
+      "id": "A2-02",
+      "tier": "A2",
+      "track": "lab",
+      "title": "《涅槃计划》代号现身",
+      "summary": "残存邮件、审批草稿或后门嗅探片段中出现“涅槃”项目代号及保密分级。",
+      "stage": 2,
+      "nights": [2, 3],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "截取院内加密草稿残片，首次提取到保密代号“涅槃计划”。"
+      ],
+      "related_npcs": ["lin_zhiyuan", "li_chongming"],
+      "related_events": ["EV_N3_LIN_SIGNATURE_CHAIN"],
+      "unlocked": false
+    },
+    {
+      "id": "A2-03",
+      "tier": "A2",
+      "track": "lab",
+      "title": "异常病例与失踪转归",
+      "summary": "部分危重病患或无名氏档案在 HIS 系统中被标记“转归/出院”，实际去向无据可查。",
+      "stage": 2,
+      "nights": [2, 3],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "比对 HIS 出院记录与大门出口监控，确认多名“已转归”无名氏从未离开医院。"
+      ],
+      "related_npcs": ["shen_qing", "zhou_ming"],
+      "related_events": ["EV_N3_ZHOUMING_COVER"],
+      "unlocked": false
+    },
+    {
+      "id": "A2-04",
+      "tier": "A2",
+      "track": "lab",
+      "title": "地下专属供电与环控曲线",
+      "summary": "B2 对应区段电力负载与排风温控呈周期性实验波动，与常规住院楼迥异。",
+      "stage": 2,
+      "nights": [2, 3],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "查阅配电监控与排风负载日志，确认 B2 存在大功率维生与实验周期耗电。"
+      ],
+      "related_npcs": ["zhao_jianguo", "chen_mo"],
+      "related_events": ["EV_N1_CHENMO_NOTES"],
+      "unlocked": false
+    },
+    {
+      "id": "A2-05",
+      "tier": "A2",
+      "track": "lab",
+      "title": "违规审批缺口",
+      "summary": "涉及高风险干预或人体样本处理的流程绕过常规伦理与院务公示链条。",
+      "stage": 2,
+      "nights": [3],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "对比院务公开审批流水与实际临床耗材领用，发现伦理审查编号缺失。"
+      ],
+      "related_npcs": ["shen_qing", "lin_zhiyuan"],
+      "related_events": ["EV_N3_LIN_SIGNATURE_CHAIN"],
+      "unlocked": false
+    },
+    {
+      "id": "A3-01",
+      "tier": "A3",
+      "track": "lab",
+      "title": "被抹除的签字链",
+      "summary": "药房/耗材总领单审批人被涂黑为 ERR_USER，二次交叉核验锁定签字人为林致远。",
+      "stage": 2,
+      "nights": [3, 4],
+      "cross_verify_level": 2,
+      "verify_steps": [
+        "一重残缺痕迹：药房/耗材总领单上的“项目审批人”一栏被涂黑或显示为系统乱码 ERR_USER。",
+        "二次交叉核验：调取同期门禁刷卡时间轴与走廊监控画面，发现在单据生成前 2 分钟仅有林致远刷卡进入该终端办公室，锁定签字人正是林致远。"
+      ],
+      "related_npcs": ["lin_zhiyuan", "shen_qing"],
+      "related_events": ["EV_N3_LIN_SIGNATURE_CHAIN"],
+      "unlocked": false
+    },
+    {
+      "id": "A3-02",
+      "tier": "A3",
+      "track": "lab",
+      "title": "匿名神经意识实验稿",
+      "summary": "嗅探到的《意识剥离与躯体维持阶段报告》作者被清空，工位编号核验指向林致远。",
+      "stage": 2,
+      "nights": [3, 4],
+      "cross_verify_level": 2,
+      "verify_steps": [
+        "一重残缺痕迹：NetSniffer_v1.4 抓到的《意识剥离与躯体维持阶段报告》作者栏被清空，仅留下一串内部工位编号。",
+        "二次交叉核验：对照人事排班表与设备资产登记表，该工位编号对应的专用加密工作站配发给神经内科副主任林致远。"
+      ],
+      "related_npcs": ["lin_zhiyuan", "chen_mo"],
+      "related_events": ["EV_N4_LIN_REPORT_CHOICE"],
+      "unlocked": false
+    },
+    {
+      "id": "A3-03",
+      "tier": "A3",
+      "track": "lab",
+      "title": "代号调度与值班重合",
+      "summary": "匿名代号 Exec_02 下达深夜转运清理指令的时间精确重合林致远在隔间操作终端的画面。",
+      "stage": 2,
+      "nights": [4],
+      "cross_verify_level": 2,
+      "verify_steps": [
+        "一重残缺痕迹：内部加密群发指令中，下达“深夜样本转运与清理”的账号使用匿名代号 Exec_02。",
+        "二次交叉核验：比对监控记录与夜间内线通话时长，每次 Exec_02 发指令的精确秒数均与林致远在独立隔间操作终端的画面完全重合。"
+      ],
+      "related_npcs": ["lin_zhiyuan"],
+      "related_events": ["EV_N4_LIN_REPORT_CHOICE"],
+      "unlocked": false
+    },
+    {
+      "id": "A3-04",
+      "tier": "A3",
+      "track": "lab",
+      "title": "脱敏病患转移审批",
+      "summary": "危重/无名氏转入地下流转单用公章替代签名，核对交接备注与音频确认拍板人为林致远。",
+      "stage": 2,
+      "nights": [4, 5],
+      "cross_verify_level": 2,
+      "verify_steps": [
+        "一重残缺痕迹：危重/无名氏病患转入地下区域的电子流转单上，主治医师签名被替换成通用科室公章。",
+        "二次交叉核验：核对急诊/住院部当晚交接班手写备注与护士站音频监听，确认当晚拍板同意“特殊转归”的医生正是林致远。"
+      ],
+      "related_npcs": ["lin_zhiyuan", "wang_siyu", "shen_qing"],
+      "related_events": ["EV_N4_LIN_REPORT_CHOICE"],
+      "unlocked": false
+    },
+    {
+      "id": "A3-05",
+      "tier": "A3",
+      "track": "lab",
+      "title": "加密隔离预案残留",
+      "summary": "回收站恢复的《局部止损与对外口径预案》修订指纹与林致远个人签名证书完全一致。",
+      "stage": 2,
+      "nights": [4, 5],
+      "cross_verify_level": 2,
+      "verify_steps": [
+        "一重残缺痕迹：回收站恢复的《局部止损与对外口径预案》删去了制定人信息，仅保留文档修订指纹。",
+        "二次交叉核验：将该修订指纹与林致远公开发表的常规临床规范文档属性比对，底层编辑环境与个人签名证书完全一致，制造“林致远连后路都已备好”的强烟雾弹。"
+      ],
+      "related_npcs": ["lin_zhiyuan"],
+      "related_events": ["EV_N4_LIN_REPORT_CHOICE"],
+      "unlocked": false
+    },
+    {
+      "id": "A4-01",
+      "tier": "A4",
+      "track": "lab",
+      "title": "最高母账与最终拍板权",
+      "summary": "三重比对揭示林致远仅签字二级子账户，上方匿名资金池每次大额放行均由李崇明私人办公室白名单 U 盾激活。",
+      "stage": 2,
+      "nights": [5, 6],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 地下经费流水中林致远签字的只是二级子账户，上方另设高额匿名专项资金池。",
+        "② 追踪资金池拨付底层操作日志，每次大额放行均绕过财务使用荣誉院长级最高白名单密钥。",
+        "③ 核对密钥物理插拔记录与监控画面，白名单 U 盾每次激活时均在李崇明私人办公室桌面。"
+      ],
+      "related_npcs": ["li_chongming", "lin_zhiyuan"],
+      "related_events": ["EV_N5_DEAN_MOTHER_LEDGER"],
+      "unlocked": false
+    },
+    {
+      "id": "A4-02",
+      "tier": "A4",
+      "track": "lab",
+      "title": "发妻绝症与立项时间线",
+      "summary": "院史馆绝密植物人病历确诊时间与《涅槃计划》首批立项仅隔 11 天，交叉核验确认为李崇明发妻。",
+      "stage": 3,
+      "nights": [5, 6],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 院史档案馆封存了一份数年前的罕见神经退行性病历，患者姓名设为最高保密级。",
+        "② 将该病历确诊为“不可逆植物状态”的精确日期与《涅槃计划》首批立项时间戳比对，仅相隔 11 天。",
+        "③ 结合李崇明早年公开访谈中的家庭纪念日与家属栏亲属关系编码交叉核验，确认患者正是李崇明发妻。"
+      ],
+      "related_npcs": ["li_chongming"],
+      "related_events": ["EV_N6_DEAN_COLLAPSE"],
+      "unlocked": false
+    },
+    {
+      "id": "A4-03",
+      "tier": "A4",
+      "track": "lab",
+      "title": "泰斗学术转向与私密手记",
+      "summary": "李崇明公开课题归零节点恰是地下非标耗材激增起点，破译私密备忘录得其“留住她”的自白。",
+      "stage": 3,
+      "nights": [6, 7],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 检索李崇明近十年论文与课题申报，发现其在某一年突然中止所有公开主流课题。",
+        "② 调取同期底层冷库/特殊试剂采购增长曲线，其公开发表归零节点恰是地下非标耗材激增起点。",
+        "③ 用 NetSniffer_v1.4 破译其私人加密备忘录残片，获得“常规医学已宣判死刑，唯有用非常之法留住她，亦是为天下绝症探路”的自白。"
+      ],
+      "related_npcs": ["li_chongming", "chen_mo"],
+      "related_events": ["EV_N6_DEAN_COLLAPSE"],
+      "unlocked": false
+    },
+    {
+      "id": "A4-04",
+      "tier": "A4",
+      "track": "lab",
+      "title": "培养舱本体与同脸伪人对照",
+      "summary": "00 号培养舱心跳监护曲线与走廊同脸异常出现时间轴同屏比对，证实本体仍在沉睡、外界之物另有其人。",
+      "stage": 3,
+      "nights": [6, 7],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① B2 底层维生系统监控日志显示核心 00 号培养舱长期维持极低代谢植物人生命体征。",
+        "② 调取走廊与隔离区异常抓拍，发现医院内游荡着一名与 00 号舱患者面部特征高度重合的诡异个体。",
+        "③ 将 00 号舱实时心跳监护曲线与走廊异常出现时间轴同屏比对，证实本体仍在舱内沉睡，外界之物另有其人。"
+      ],
+      "related_npcs": ["li_chongming"],
+      "related_events": ["EV_N6_DEAN_COLLAPSE"],
+      "unlocked": false
+    },
+    {
+      "id": "A4-05",
+      "tier": "A4",
+      "track": "lab",
+      "title": "高层保护伞与替罪切割链",
+      "summary": "破译李崇明与林致远密信协议，证实项目启动时李崇明便预设由林致远承担全部责任的替罪防火墙。",
+      "stage": 3,
+      "nights": [6, 7],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 查阅院务会历年事故处理档案，发现多次边缘异常均以“操作失误/个人违规”迅速结案。",
+        "② 比对历次结案签批人与人员调动去向，知情过深的一线人员均被调离或“急症退场”而高层毫发无损。",
+        "③ 破译李崇明与林致远之间的密信协议，发现项目启动时李崇明便预设了“一旦暴露由林致远承担全部科研与审批责任”的防火墙。"
+      ],
+      "related_npcs": ["li_chongming", "lin_zhiyuan"],
+      "related_events": ["EV_N5_DEAN_MOTHER_LEDGER", "EV_N6_LIN_SOS"],
+      "unlocked": false
+    },
+    {
+      "id": "B1-01",
+      "tier": "B1",
+      "track": "mimic",
+      "title": "模仿话术与情绪断层",
+      "summary": "模仿熟人语气相似，但情绪转折、日常口头禅或尾音停顿处出现生硬或复读感。",
+      "stage": 1,
+      "nights": [1, 2],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "通过传递窗对话或电话监听，察觉熟人语气尾音存在机械复读与情绪断层。"
+      ],
+      "related_npcs": ["su_wan", "lin_ma"],
+      "related_events": ["EV_N1_FAMILY_BASELINE"],
+      "unlocked": false
+    },
+    {
+      "id": "B1-02",
+      "tier": "B1",
+      "track": "mimic",
+      "title": "视线凝视与眨眼频率异常",
+      "summary": "监控或传递窗观察下目光锁定过久、眨眼间隔明显失常，缺乏自然微表情。",
+      "stage": 1,
+      "nights": [1, 2],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "放大监控与传递窗画面，记录目标超常时间不眨眼且死盯镜头的异常行为。"
+      ],
+      "related_npcs": ["wang_siyu"],
+      "related_events": ["EV_N4_WANG_BADGE_CRISIS"],
+      "unlocked": false
+    },
+    {
+      "id": "B1-03",
+      "tier": "B1",
+      "track": "mimic",
+      "title": "动作循环与肢体僵硬感",
+      "summary": "步幅、转头角度或重复动作在局部时段机械卡顿，与正常人存在违和感。",
+      "stage": 1,
+      "nights": [2, 3],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "观察走廊巡视画面，发现异常个体转头角度与步伐循环呈现机械重复。"
+      ],
+      "related_npcs": ["zhao_jianguo", "zhou_ming"],
+      "related_events": ["EV_N4_ZHAO_HANDOVER"],
+      "unlocked": false
+    },
+    {
+      "id": "B1-04",
+      "tier": "B1",
+      "track": "mimic",
+      "title": "证件/排班/时间线冲突",
+      "summary": "出现“同一时段多地现身”、工牌物理细节破绽或与当班排班/病历状态矛盾。",
+      "stage": 1,
+      "nights": [2, 3, 4],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "交叉比对纸质工牌底色、钢印与值班排班表，发现明显时空或物理证件破绽。"
+      ],
+      "related_npcs": ["wang_siyu"],
+      "related_events": ["EV_N4_WANG_BADGE_CRISIS"],
+      "unlocked": false
+    },
+    {
+      "id": "B1-05",
+      "tier": "B1",
+      "track": "mimic",
+      "title": "60Hz 电磁/噪点与频谱异响",
+      "summary": "特定画面或监听频段伴随 60Hz 低频嗡鸣、雪花噪点或频谱异常。",
+      "stage": 2,
+      "nights": [2, 3, 7],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "在伪人靠近监控探头或电话线路时，捕获同步的 60Hz 低频嗡鸣与雪花噪点。"
+      ],
+      "related_npcs": ["zheng_kai", "chen_mo"],
+      "related_events": ["EV_N4_ZHENG_FIREDOOR"],
+      "unlocked": false
+    },
+    {
+      "id": "B1-06",
+      "tier": "B1",
+      "track": "mimic",
+      "title": "生理与环境违和迹象",
+      "summary": "局部体温/镜像规律偏差、对常规刺激反应迟钝等细微异常。",
+      "stage": 2,
+      "nights": [3, 7],
+      "cross_verify_level": 1,
+      "verify_steps": [
+        "记录异常目标在强光照射或低温环境下的反常生理指标与反应延迟。"
+      ],
+      "related_npcs": ["zheng_kai", "zhang_guilan"],
+      "related_events": ["EV_N4_ZHENG_FIREDOOR"],
+      "unlocked": false
+    },
+    {
+      "id": "B2-01",
+      "tier": "B2",
+      "track": "mimic",
+      "title": "【院内·张桂兰涉险指认】",
+      "summary": "304 床张桂兰深夜走失遇白大褂异常身影，核查无值班医护进入，获救后清晰指认“那张脸是拼上去的、没有喘气声”。",
+      "stage": 2,
+      "nights": [4],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 监控拍到 304 床老太太张桂兰深夜走失至昏暗走廊，对着白大褂身影惊恐排斥。",
+        "② 核查排班与门禁刷卡记录，该时段对应走廊并无任何值班医护进入。",
+        "③ 玩家及时锁门/调度救下她后，听清其清晰指认“那张脸是拼上去的、没有喘气声”。"
+      ],
+      "related_npcs": ["zhang_guilan"],
+      "related_events": ["EV_N4_ZHANG_CORRIDOR_RESCUE"],
+      "unlocked": false
+    },
+    {
+      "id": "B2-02",
+      "tier": "B2",
+      "track": "mimic",
+      "title": "【院内·李崇明崩溃确认】",
+      "summary": "B2 实验区反遭未知个体突破，李崇明面对“舱内发妻本体”与“门外同脸伪人”同时出现而崩溃确认伪人非设备所造。",
+      "stage": 3,
+      "nights": [6],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① B2 监控与警报显示实验区反遭未知个体突破。",
+        "② 监控捕捉到李崇明面对“舱内发妻本体”与“门外同脸伪人”同时出现的僵立画面。",
+        "③ 内线/监听抓到李崇明失态低语“我们的设备根本造不出这种东西……它不是她”。"
+      ],
+      "related_npcs": ["li_chongming"],
+      "related_events": ["EV_N6_DEAN_COLLAPSE"],
+      "unlocked": false
+    },
+    {
+      "id": "B2-03",
+      "tier": "B2",
+      "track": "mimic",
+      "title": "【院外·周明卧底遇险确认】",
+      "summary": "急诊装醉调查员周明暴露求救，背景 60Hz 低频杂音与院内监控雪花同步，脱险后证实尾随者机械复读。",
+      "stage": 2,
+      "nights": [5],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 急诊装醉调查员周明传回前期暗访记录，提及多名“夜间异常人员”既无病历也无实验转运记录。",
+        "② 周明暴露被困后发出求救信号，其音频背景中的 60Hz 低频杂音与院内监控雪花干扰波段高度同步。",
+        "③ 玩家借门禁/灯光干扰助其脱险后，周明证实尾随者动作僵硬、机械复读问话。"
+      ],
+      "related_npcs": ["zhou_ming"],
+      "related_events": ["EV_N5_ZHOUMING_RESCUE"],
+      "unlocked": false
+    },
+    {
+      "id": "B2-04",
+      "tier": "B2",
+      "track": "mimic",
+      "title": "【院外·发小夜归遇险确认】",
+      "summary": "发小周宇夜归撞见诡异徘徊者并发来急促求助定位，背景音中断与全城信号波动吻合，暗语核对证实非人模仿。",
+      "stage": 2,
+      "nights": [4, 5],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 主角发小深夜返程途中发来语音，称在街口看到与医院夜间异常相似的诡异徘徊者。",
+        "② 发小随后发来的急促求助定位与背景交通音中断时间，与城内多点信号波动时间吻合。",
+        "③ 对比发小遇险前后的说话习惯与暗语核对，确认其亲眼目睹了非人模仿现象（同时警惕后续通讯被伪人接管）。"
+      ],
+      "related_npcs": ["zhou_yu"],
+      "related_events": ["EV_N4_ZHOUYU_NIGHT_RETURN"],
+      "unlocked": false
+    },
+    {
+      "id": "B2-05",
+      "tier": "B2",
+      "track": "mimic",
+      "title": "【院内双源交叉拼图】",
+      "summary": "将张桂兰的本能指认与李崇明的现场崩溃反应对齐，排除“老人幻觉”与“实验室事故”误判，确认伪人已渗入医院各层。",
+      "stage": 3,
+      "nights": [6],
+      "cross_verify_level": 2,
+      "verify_steps": [
+        "① 提取 B2-01 张桂兰走廊涉险指认记录。",
+        "② 与 B2-02 李崇明在 B2 实验室的崩溃现场监控与录音交叉对齐。"
+      ],
+      "related_npcs": ["zhang_guilan", "li_chongming"],
+      "related_events": ["EV_N6_DEAN_COLLAPSE"],
+      "unlocked": false
+    },
+    {
+      "id": "B2-06",
+      "tier": "B2",
+      "track": "mimic",
+      "title": "【院外双源与全城扩散印证】",
+      "summary": "将周明的卧底求救证据与发小的夜归遇险记录交叉比对，证明伪人异常正向城市夜色蔓延而非医院孤立事件。",
+      "stage": 2,
+      "nights": [5, 6],
+      "cross_verify_level": 2,
+      "verify_steps": [
+        "① 汇总 B2-03 周明院外调查与 60Hz 同步求救录音。",
+        "② 与 B2-04 发小周宇夜归遇险定位及全城信号波动时间交叉比对。"
+      ],
+      "related_npcs": ["zhou_ming", "zhou_yu", "gu_xia"],
+      "related_events": ["EV_N5_ZHOUMING_RESCUE"],
+      "unlocked": false
+    },
+    {
+      "id": "B3-01",
+      "tier": "B3",
+      "track": "mimic",
+      "title": "双重存在时空铁证组",
+      "summary": "同秒两地监控画面加物理通行耗时计算，铁证存在“同脸替身”。",
+      "stage": 2,
+      "nights": [4, 5],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 监控画面 A 显示某角色正在 A 区正常值班/活动。",
+        "② 几乎同一秒监控画面 B 或传递窗拍到同一张脸出现在 B 区。",
+        "③ 调取门禁刷卡与物理通行耗时计算，证实人类生理速度绝无可能往返，铁证存在“同脸替身”。"
+      ],
+      "related_npcs": ["wang_siyu"],
+      "related_events": ["EV_N4_WANG_BADGE_CRISIS"],
+      "unlocked": false
+    },
+    {
+      "id": "B3-02",
+      "tier": "B3",
+      "track": "mimic",
+      "title": "60Hz 频谱与非人类生理特征档案",
+      "summary": "多段 60Hz 异常频谱叠加测温、眨眼与步频分析，对照 HIS 基线形成非人类特征对照表。",
+      "stage": 2,
+      "nights": [5, 6],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 收集多段伪人出现时的监控/监听 60Hz 异常频谱。",
+        "② 叠加环境测温与眨眼/步频逐帧分析。",
+        "③ 对比 HIS 正常人类与特殊病患基线数据，形成一份肉眼与数据双重可见的“非人类特征对照表”。"
+      ],
+      "related_npcs": ["zheng_kai"],
+      "related_events": ["EV_N4_ZHENG_FIREDOOR"],
+      "unlocked": false
+    },
+    {
+      "id": "B3-03",
+      "tier": "B3",
+      "track": "mimic",
+      "title": "B2 实验区反遭猎杀证据链",
+      "summary": "B2 内部遭突破录像、林致远/李崇明失控记录与原始设备清单对照，彻底证明伪人并非医院所造。",
+      "stage": 3,
+      "nights": [6],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 调取 NetSniffer_v1.4 恢复的 B2 内部遭突破录像。",
+        "② 结合林致远/李崇明在失控时的求救与崩溃记录。",
+        "③ 对照实验室原始设备清单（证明其技术路径根本不具备凭空制造此类生物的能力），彻底说服同伴“伪人不是医院造出来的”。"
+      ],
+      "related_npcs": ["lin_zhiyuan", "li_chongming", "zhou_ming"],
+      "related_events": ["EV_N6_LIN_SOS", "EV_N6_DEAN_COLLAPSE"],
+      "unlocked": false
+    },
+    {
+      "id": "B3-04",
+      "tier": "B3",
+      "track": "mimic",
+      "title": "院内外同步异象时间轴总表",
+      "summary": "院内异常爆发、院外周明/发小遇险与城市夜班频段电力波动三者时间轴严丝合缝，证实跨区域外部入侵。",
+      "stage": 3,
+      "nights": [5, 6, 7],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 汇总院内异常爆发时间戳。",
+        "② 汇总院外周明、发小与沈小宇/顾夏记录的异常时间。",
+        "③ 对齐城市夜班频段/电力波动记录——三者时间轴严丝合缝，证明这是一场跨区域的外部入侵。"
+      ],
+      "related_npcs": ["zhou_ming", "zhou_yu", "shen_xiaoyu", "gu_xia"],
+      "related_events": ["EV_N5_SHENXIAOYU_CHASE"],
+      "unlocked": false
+    },
+    {
+      "id": "B3-05",
+      "tier": "B3",
+      "track": "mimic",
+      "title": "幸存涉险者联合证言与核验手册",
+      "summary": "整合涉险亲历者记录、工牌/尾音/暗语实操判据与陈默红笔批注，成为第 6~8 夜说服全员与点醒李崇明的关键底牌。",
+      "stage": 3,
+      "nights": [7, 8],
+      "cross_verify_level": 3,
+      "verify_steps": [
+        "① 整合张桂兰、周明、发小等涉险亲历者的完整记录。",
+        "② 附上玩家总结的“工牌底色、尾音断层、暗语核验”实操判据。",
+        "③ 结合前任陈默红笔批注中的历史记录，成为第 6~8 夜说服王思雨、沈清、赵建国甚至点醒李崇明的关键底牌。"
+      ],
+      "related_npcs": ["zhang_guilan", "zhou_ming", "zhou_yu", "chen_mo", "wang_siyu", "shen_qing", "zhao_jianguo", "li_chongming"],
+      "related_events": ["EV_N7_JOINT_HANDBOOK", "EV_N8_ALL_SURVIVE_CLIMAX"],
+      "unlocked": false
+    }
   ]
 }
